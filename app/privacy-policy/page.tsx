@@ -268,7 +268,7 @@ export default function PrivacyPolicyPage() {
                 <p className="mt-4 font-bold text-brand-ink">株式会社たびびと 個人情報お問い合わせ窓口</p>
                 <p className="mt-3">代表者：代表取締役 若林 真也</p>
                 <p className="mt-1">所在地：〒150-0002 東京都渋谷区渋谷3-2-4 帝都青山第2ビルBIZcomfort渋谷南4F-01</p>
-                <p className="mt-1">メールアドレス：info@tabibito.site</p>
+                <p className="mt-1">メールアドレス：info@tabibito.tech</p>
                 <p className="mt-1">
                   電話番号：080-2622-7535（受付時間：平日10:00〜18:00／土日祝を除く）
                 </p>

@@ -25,7 +25,7 @@ const INFO: { label: string; value: React.ReactNode }[] = [
       </>
     ),
   },
-  { label: 'メールアドレス', value: 'info@tabibito.site' },
+  { label: 'メールアドレス', value: 'info@tabibito.tech' },
   {
     label: '販売URL',
     value: (
@@ -123,7 +123,7 @@ const INFO: { label: string; value: React.ReactNode }[] = [
         <ul className="space-y-2 list-disc pl-5">
           <li>
             <span className="font-bold">返金の申請方法：</span>
-            メール（info@tabibito.site）、お問い合わせフォーム、または書面のいずれかにて承ります。
+            メール（info@tabibito.tech）、お問い合わせフォーム、または書面のいずれかにて承ります。
           </li>
           <li>
             <span className="font-bold">返金の時期：</span>
