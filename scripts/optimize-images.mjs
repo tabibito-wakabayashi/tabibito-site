@@ -9,8 +9,8 @@ const PNG_QUALITY = 82;
 
 const TARGETS = [
   'ceo-1.jpg',
-  'sns-hero.jpg',
-  'school-1.jpg',
+  'sns-marketing.jpg',
+  'threads-program.jpg',
   'people-1.jpg',
   'people-4.jpg',
   'people-5.jpg',
