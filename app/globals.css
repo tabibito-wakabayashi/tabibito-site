@@ -25,13 +25,16 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    @apply bg-brand-mist;
+    background-color: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-brand-sky rounded-full;
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-brand-sky-dark;
+    background-color: rgba(0, 0, 0, 0.55);
   }
 }
 
