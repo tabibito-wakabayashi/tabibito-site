@@ -143,7 +143,11 @@ export default function About() {
                 <div
                   key={v.label}
                   {...reveal({ y: 30, duration: 0.5, delay: i * 0.08 })}
-                  className="group bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 md:p-6 hover:bg-white hover:text-brand-ink hover:[translate:0_-8px] card-hover cursor-default"
+                  className={`group bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 md:p-6 hover:bg-white hover:text-brand-ink hover:[translate:0_-8px] card-hover cursor-default ${
+                    i === VALUES.length - 1
+                      ? 'col-span-2 justify-self-center w-[calc(50%-0.5rem)] md:col-span-1 md:justify-self-stretch md:w-auto'
+                      : ''
+                  }`}
                 >
                   <div className="font-en text-[10px] tracking-widest opacity-70 md:min-h-[2lh] xl:min-h-0">
                     {String(i + 1).padStart(2, '0')} / {v.en}
