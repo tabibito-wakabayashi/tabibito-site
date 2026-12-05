@@ -1,6 +1,4 @@
-'use client';
-
-import { motion } from 'framer-motion';
+import { reveal } from '../lib/reveal';
 
 const REASONS = [
   {
@@ -33,14 +31,13 @@ const REASONS = [
 export default function Why() {
   return (
     <section className="relative py-16 md:py-24 bg-white overflow-hidden">
-      <div className="absolute bottom-20 left-10 w-32 h-32 rounded-full bg-brand-sunset/10 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-20 left-10 w-32 h-32 pointer-events-none">
+        <div className="absolute -inset-[237px] blob-why" />
+      </div>
 
       <div className="section-container relative">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8 }}
+        <div
+          {...reveal({ margin: '-100px' })}
           className="text-center mb-20"
         >
           <div className="section-label justify-center">
@@ -56,19 +53,15 @@ export default function Why() {
             <br />
             このバランスこそが、私たちが選ばれ続ける理由です。
           </p>
-        </motion.div>
+        </div>
 
         {/* Reasons grid */}
         <div className="flex flex-wrap justify-center gap-5">
           {REASONS.map((r, i) => (
-            <motion.div
+            <div
               key={r.num}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.6, delay: i * 0.08 }}
-              whileHover={{ y: -6 }}
-              className="group relative p-8 rounded-2xl bg-brand-mist border border-brand-ink/10 hover:border-brand-sunset hover:bg-white hover:shadow-xl transition-all duration-300 w-full md:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]"
+              {...reveal({ y: 30, duration: 0.6, delay: i * 0.08, margin: '-50px' })}
+              className="group relative p-8 rounded-2xl bg-brand-mist border border-brand-ink/10 hover:border-brand-sunset hover:bg-white hover:shadow-xl hover:[translate:0_-6px] card-hover w-full md:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]"
             >
               <div className="flex items-start gap-4 mb-4">
                 <span className="font-en text-5xl font-black text-brand-sunset leading-none">
@@ -82,7 +75,7 @@ export default function Why() {
               <p className="mt-4 text-sm text-brand-ink/70 leading-relaxed">
                 {r.desc}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

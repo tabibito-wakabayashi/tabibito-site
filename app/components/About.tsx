@@ -1,8 +1,5 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { useIsMobile } from '../hooks/useIsMobile';
+import { reveal } from '../lib/reveal';
 
 const VALUES = [
   { label: '素直', en: 'Honest' },
@@ -13,16 +10,11 @@ const VALUES = [
 ];
 
 export default function About() {
-  const isMobile = useIsMobile();
-
   return (
     <section id="about" className="relative py-16 md:py-24 bg-white overflow-hidden">
       <div className="section-container relative">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8 }}
+        <div
+          {...reveal({ margin: '-100px' })}
           className="text-center mb-20"
         >
           <div className="section-label justify-center">
@@ -33,14 +25,11 @@ export default function About() {
           <h2 className="section-title mt-4 !text-[clamp(1.1rem,4vw,3.5rem)] whitespace-nowrap">
             誰かの人生を変える、<span className="text-brand-sunset">“その一歩”</span>をともに。
           </h2>
-        </motion.div>
+        </div>
 
         {/* Mission */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+        <div
+          {...reveal({ delay: 0.2, margin: '-100px' })}
           className="max-w-4xl mx-auto space-y-8 text-lg leading-loose text-brand-ink/85 mb-28 text-center"
         >
           <p>
@@ -56,28 +45,24 @@ export default function About() {
             <br />
             その旅に寄り添い、次の一歩を共に描くために、私たちは、今日も誰かの<strong className="text-brand-sunset">“冒険”</strong>に伴走します。
           </p>
-        </motion.div>
+        </div>
 
         {/* Mission card */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8 }}
+        <div
+          {...reveal({ margin: '-100px' })}
           className="relative rounded-[2rem] overflow-hidden p-10 md:p-16 mb-28 min-h-[20rem] bg-gradient-to-br from-brand-sunset via-brand-sunset-dark to-brand-sky-dark text-white"
         >
           <div className="absolute inset-0 bg-noise opacity-30 mix-blend-overlay pointer-events-none" />
-          <motion.div
-            animate={isMobile ? undefined : { rotate: -360 }}
-            transition={isMobile ? undefined : { duration: 40, repeat: Infinity, ease: 'linear' }}
-            className="absolute -top-20 -right-20 w-72 h-72 opacity-20"
+          <div
+            aria-hidden="true"
+            className="absolute -top-20 -right-20 w-72 h-72 opacity-20 lg:motion-safe:animate-spin-40-reverse"
           >
             <svg viewBox="0 0 200 200" className="w-full h-full">
               <circle cx="100" cy="100" r="80" fill="none" stroke="white" strokeWidth="2" />
               <circle cx="100" cy="100" r="55" fill="none" stroke="white" strokeWidth="1.5" />
               <circle cx="100" cy="20" r="8" fill="white" />
             </svg>
-          </motion.div>
+          </div>
 
           <div className="relative">
             <span className="font-en text-xs tracking-[0.3em] font-bold opacity-80">
@@ -92,28 +77,24 @@ export default function About() {
               その先にある「あなたと出会えてよかった」という言葉を、何よりの価値だと考えています。
             </p>
           </div>
-        </motion.div>
+        </div>
 
         {/* Vision card */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8 }}
+        <div
+          {...reveal({ margin: '-100px' })}
           className="relative rounded-[2rem] overflow-hidden p-10 md:p-16 mb-28 min-h-[20rem] bg-gradient-to-br from-brand-sky via-brand-sky-dark to-brand-sunset text-white"
         >
           <div className="absolute inset-0 bg-noise opacity-30 mix-blend-overlay pointer-events-none" />
-          <motion.div
-            animate={isMobile ? undefined : { rotate: 360 }}
-            transition={isMobile ? undefined : { duration: 40, repeat: Infinity, ease: 'linear' }}
-            className="absolute -top-20 -right-20 w-72 h-72 opacity-20"
+          <div
+            aria-hidden="true"
+            className="absolute -top-20 -right-20 w-72 h-72 opacity-20 lg:motion-safe:animate-spin-40"
           >
             <svg viewBox="0 0 200 200" className="w-full h-full">
               <circle cx="100" cy="100" r="80" fill="none" stroke="white" strokeWidth="2" />
               <circle cx="100" cy="100" r="55" fill="none" stroke="white" strokeWidth="1.5" />
               <circle cx="100" cy="20" r="8" fill="white" />
             </svg>
-          </motion.div>
+          </div>
 
           <div className="relative">
             <span className="font-en text-xs tracking-[0.3em] font-bold opacity-80">
@@ -130,28 +111,24 @@ export default function About() {
               私たちはSNSの力で、一人ひとりの“らしさ”が自然に届く世界をつくります。
             </p>
           </div>
-        </motion.div>
+        </div>
 
         {/* Value card */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8 }}
+        <div
+          {...reveal({ margin: '-100px' })}
           className="relative rounded-[2rem] overflow-hidden p-10 md:p-16 mb-28 min-h-[20rem] bg-gradient-to-bl from-brand-sunset via-brand-sunset-dark to-brand-sky text-white"
         >
           <div className="absolute inset-0 bg-noise opacity-30 mix-blend-overlay pointer-events-none" />
-          <motion.div
-            animate={isMobile ? undefined : { rotate: -360 }}
-            transition={isMobile ? undefined : { duration: 40, repeat: Infinity, ease: 'linear' }}
-            className="absolute -top-20 -right-20 w-72 h-72 opacity-20"
+          <div
+            aria-hidden="true"
+            className="absolute -top-20 -right-20 w-72 h-72 opacity-20 lg:motion-safe:animate-spin-40-reverse"
           >
             <svg viewBox="0 0 200 200" className="w-full h-full">
               <circle cx="100" cy="100" r="80" fill="none" stroke="white" strokeWidth="2" />
               <circle cx="100" cy="100" r="55" fill="none" stroke="white" strokeWidth="1.5" />
               <circle cx="100" cy="20" r="8" fill="white" />
             </svg>
-          </motion.div>
+          </div>
 
           <div className="relative">
             <span className="font-en text-xs tracking-[0.3em] font-bold opacity-80">
@@ -163,14 +140,10 @@ export default function About() {
 
             <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mt-10">
               {VALUES.map((v, i) => (
-                <motion.div
+                <div
                   key={v.label}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.08 }}
-                  whileHover={{ y: -8 }}
-                  className="group bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 md:p-6 hover:bg-white hover:text-brand-ink transition-all duration-300 cursor-default"
+                  {...reveal({ y: 30, duration: 0.5, delay: i * 0.08 })}
+                  className="group bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 md:p-6 hover:bg-white hover:text-brand-ink hover:[translate:0_-8px] card-hover cursor-default"
                 >
                   <div className="font-en text-[10px] tracking-widest opacity-70">
                     {String(i + 1).padStart(2, '0')} / {v.en}
@@ -179,18 +152,15 @@ export default function About() {
                     {v.label}
                   </div>
                   <div className="w-6 h-[2px] bg-white mt-4 group-hover:w-full transition-all duration-500" />
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* CEO Message */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8 }}
+        <div
+          {...reveal({ margin: '-100px' })}
           className="grid lg:grid-cols-12 gap-10 items-center bg-brand-cream rounded-[2rem] p-8 md:p-14"
         >
           <div className="lg:col-span-4">
@@ -238,7 +208,7 @@ export default function About() {
               <div className="mt-1 font-display text-2xl font-bold">若林 真也</div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,7 +1,5 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import Image from 'next/image';
+import { reveal } from '../lib/reveal';
 
 type Service = {
   number: string;
@@ -61,11 +59,8 @@ export default function Service() {
   return (
     <section id="service" className="relative py-16 md:py-24 bg-white overflow-hidden">
       <div className="section-container relative">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8 }}
+        <div
+          {...reveal({ margin: '-100px' })}
           className="mb-20 flex flex-col md:flex-row md:items-end md:justify-between gap-6"
         >
           <div>
@@ -79,27 +74,20 @@ export default function Service() {
               事業や人生を前へ。
             </h2>
           </div>
-        </motion.div>
+        </div>
 
         <div className="space-y-10">
           {SERVICES.map((s, i) => (
-            <motion.div
+            <div
               key={s.number}
-              initial={{ opacity: 0, y: 60 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 0.8, delay: i * 0.1 }}
-              className={`group relative grid lg:grid-cols-12 gap-8 lg:gap-0 bg-brand-mist rounded-[2rem] overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 ${
+              {...reveal({ y: 60, delay: i * 0.1, margin: '-80px' })}
+              className={`group relative grid lg:grid-cols-12 gap-8 lg:gap-0 bg-brand-mist rounded-[2rem] overflow-hidden shadow-lg hover:shadow-2xl card-hover card-hover--500 ${
                 i % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''
               }`}
             >
               {/* Image side */}
               <div className="lg:col-span-5 relative aspect-[4/3] lg:aspect-auto overflow-hidden">
-                <motion.div
-                  whileHover={{ scale: 1.06 }}
-                  transition={{ duration: 0.8 }}
-                  className="relative w-full h-full"
-                >
+                <div className="relative w-full h-full transition-transform duration-[800ms] ease-[cubic-bezier(0,0,0.58,1)] hover:scale-[1.06]">
                   <Image
                     src={s.image}
                     alt={s.jp}
@@ -107,7 +95,7 @@ export default function Service() {
                     sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 42vw, 493px"
                     className="object-cover"
                   />
-                </motion.div>
+                </div>
               </div>
 
               {/* Content side */}
@@ -176,7 +164,7 @@ export default function Service() {
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

@@ -1,7 +1,5 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import Image from 'next/image';
+import { reveal } from '../lib/reveal';
 
 type Work = {
   industry: string;
@@ -68,11 +66,8 @@ export default function Works() {
   return (
     <section id="works" className="relative py-16 md:py-24 bg-white overflow-hidden">
       <div className="section-container relative">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8 }}
+        <div
+          {...reveal({ margin: '-100px' })}
           className="mb-20"
         >
           <div className="section-label">
@@ -90,25 +85,17 @@ export default function Works() {
             業種やフェーズを問わず、数字とストーリーの両面から成果を積み上げてきました。
             その一例をご紹介します。
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid md:grid-cols-2 gap-6 md:gap-8">
           {WORKS.map((w, i) => (
-            <motion.article
+            <article
               key={i}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.7, delay: (i % 2) * 0.1 }}
-              whileHover={{ y: -8 }}
-              className="group relative bg-brand-mist rounded-[2rem] overflow-hidden hover:shadow-2xl transition-all duration-500"
+              {...reveal({ y: 50, duration: 0.7, delay: (i % 2) * 0.1, margin: '-50px' })}
+              className="group relative bg-brand-mist rounded-[2rem] overflow-hidden hover:shadow-2xl hover:[translate:0_-8px] card-hover card-hover--500"
             >
               <div className="relative aspect-[16/10] overflow-hidden">
-                <motion.div
-                  whileHover={{ scale: 1.08 }}
-                  transition={{ duration: 0.8 }}
-                  className="relative w-full h-full"
-                >
+                <div className="relative w-full h-full transition-transform duration-[800ms] ease-[cubic-bezier(0,0,0.58,1)] hover:scale-[1.08]">
                   <Image
                     src={w.image}
                     alt={w.title}
@@ -116,7 +103,7 @@ export default function Works() {
                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 45vw, 576px"
                     className="object-cover"
                   />
-                </motion.div>
+                </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/70 via-brand-ink/10 to-transparent" />
                 <div className="absolute top-5 left-5 bg-white/95 backdrop-blur rounded-full px-3 py-1 text-[10px] font-bold tracking-widest">
                   {w.tag}
@@ -157,7 +144,7 @@ export default function Works() {
                   </p>
                 )}
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
 

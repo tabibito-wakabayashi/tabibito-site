@@ -1,6 +1,4 @@
-'use client';
-
-import { motion } from 'framer-motion';
+import { reveal } from '../lib/reveal';
 
 const INFO = [
   { label: '会社', value: '株式会社たびびと' },
@@ -14,16 +12,17 @@ const INFO = [
 export default function Company() {
   return (
     <section id="company" className="relative py-16 md:py-24 bg-brand-cream overflow-hidden">
-      <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-brand-sky/10 blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-brand-sunset/10 blur-3xl pointer-events-none" />
+      <div className="absolute -top-40 -left-40 w-96 h-96 pointer-events-none">
+        <div className="absolute -inset-[237px] blob-company-sky" />
+      </div>
+      <div className="absolute -bottom-40 -right-40 w-96 h-96 pointer-events-none">
+        <div className="absolute -inset-[237px] blob-company-sunset" />
+      </div>
 
       <div className="section-container relative">
         <div className="grid lg:grid-cols-12 gap-12">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.8 }}
+          <div
+            {...reveal({ margin: '-100px' })}
             className="lg:col-span-4"
           >
             <div className="sticky top-28">
@@ -36,24 +35,18 @@ export default function Company() {
                 会社概要
               </h2>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+          <div
+            {...reveal({ delay: 0.2, margin: '-100px' })}
             className="lg:col-span-8"
           >
             <div className="bg-white rounded-[2rem] p-8 md:p-12 shadow-sm">
               <dl>
                 {INFO.map((item, i) => (
-                  <motion.div
+                  <div
                     key={item.label}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: i * 0.05 }}
+                    {...reveal({ y: 10, duration: 0.4, delay: i * 0.05 })}
                     className="grid grid-cols-[100px,1fr] md:grid-cols-[180px,1fr] gap-4 md:gap-8 py-5 border-b border-brand-ink/10 last:border-0"
                   >
                     <dt className="font-en text-xs tracking-widest text-brand-sky font-bold pt-1">
@@ -62,11 +55,11 @@ export default function Company() {
                     <dd className="text-brand-ink leading-relaxed text-sm md:text-base">
                       {item.value}
                     </dd>
-                  </motion.div>
+                  </div>
                 ))}
               </dl>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

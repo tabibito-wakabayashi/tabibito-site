@@ -1,6 +1,5 @@
-'use client';
-
 import Image from 'next/image';
+import CopyrightYear from './CopyrightYear';
 
 export default function Footer() {
   return (
@@ -48,7 +47,7 @@ export default function Footer() {
 
       <div className="border-t border-brand-ink/10">
         <div className="section-container py-6 flex flex-col md:flex-row justify-between items-center gap-2 text-xs text-brand-ink/50">
-          <div>© {new Date().getFullYear()} Tabibito, Inc. All Rights Reserved.</div>
+          <div>© <CopyrightYear initial={new Date().getFullYear()} /> Tabibito, Inc. All Rights Reserved.</div>
           <div className="flex gap-6">
             <a href="/privacy-policy" className="hover:text-brand-ink transition-colors">
               プライバシーポリシー

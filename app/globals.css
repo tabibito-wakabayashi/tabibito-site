@@ -90,4 +90,386 @@
     background-image: radial-gradient(rgba(91, 165, 203, 0.2) 1.5px, transparent 1.5px);
     background-size: 24px 24px;
   }
+
+  /* Soft colour blobs.
+     「rounded-full + blur-3xl（64px のぼかしフィルタ）」と画素単位で同じ見た目になる
+     グラデーション。フィルタと違い、スクロールや周りのアニメーションのたびに
+     GPU でぼかしを計算し直す必要がない。要素は元の円より 237px ずつ外側に広げて使う
+     （-inset-[237px]）。 */
+  .blob-hero-sky {
+    background-image: radial-gradient(circle closest-side, rgba(91,165,203,0.3999) 0.00%, rgba(91,165,203,0.3998) 4.83%, rgba(91,165,203,0.3995) 9.66%, rgba(91,165,203,0.3987) 14.49%, rgba(91,165,203,0.3964) 19.32%, rgba(91,165,203,0.3911) 24.14%, rgba(91,165,203,0.3801) 28.97%, rgba(91,165,203,0.3601) 33.80%, rgba(91,165,203,0.3283) 38.63%, rgba(91,165,203,0.2837) 43.46%, rgba(91,165,203,0.229) 48.29%, rgba(91,165,203,0.1705) 53.12%, rgba(91,165,203,0.1157) 57.95%, rgba(91,165,203,0.0709) 62.78%, rgba(91,165,203,0.039) 67.61%, rgba(91,165,203,0.0191) 72.43%, rgba(91,165,203,0.0083) 77.26%, rgba(91,165,203,0.0032) 82.09%, rgba(91,165,203,0.0011) 86.92%, rgba(91,165,203,0) 91.75%, rgba(91,165,203,0) 100.00%);
+  }
+  .blob-hero-sunset {
+    background-image: radial-gradient(circle closest-side, rgba(216,121,75,0.3) 0.00%, rgba(216,121,75,0.3) 4.39%, rgba(216,121,75,0.3) 8.78%, rgba(216,121,75,0.2999) 13.16%, rgba(216,121,75,0.2998) 17.55%, rgba(216,121,75,0.2992) 21.94%, rgba(216,121,75,0.2978) 26.33%, rgba(216,121,75,0.2944) 30.71%, rgba(216,121,75,0.287) 35.10%, rgba(216,121,75,0.2732) 39.49%, rgba(216,121,75,0.2506) 43.88%, rgba(216,121,75,0.2183) 48.26%, rgba(216,121,75,0.178) 52.65%, rgba(216,121,75,0.1339) 57.04%, rgba(216,121,75,0.0919) 61.43%, rgba(216,121,75,0.057) 65.81%, rgba(216,121,75,0.0317) 70.20%, rgba(216,121,75,0.0157) 74.59%, rgba(216,121,75,0.0069) 78.98%, rgba(216,121,75,0.0027) 83.36%, rgba(216,121,75,0.0009) 87.75%, rgba(216,121,75,0) 92.14%, rgba(216,121,75,0) 100.00%);
+  }
+  .blob-hero-sky-light {
+    background-image: radial-gradient(circle closest-side, rgba(142,198,224,0.4996) 0.00%, rgba(142,198,224,0.4993) 5.03%, rgba(142,198,224,0.4984) 10.06%, rgba(142,198,224,0.4958) 15.09%, rgba(142,198,224,0.4897) 20.13%, rgba(142,198,224,0.477) 25.16%, rgba(142,198,224,0.4538) 30.19%, rgba(142,198,224,0.4162) 35.22%, rgba(142,198,224,0.3627) 40.25%, rgba(142,198,224,0.296) 45.28%, rgba(142,198,224,0.2232) 50.31%, rgba(142,198,224,0.1537) 55.35%, rgba(142,198,224,0.0957) 60.38%, rgba(142,198,224,0.0535) 65.41%, rgba(142,198,224,0.0267) 70.44%, rgba(142,198,224,0.0118) 75.47%, rgba(142,198,224,0.0046) 80.50%, rgba(142,198,224,0.0016) 85.53%, rgba(142,198,224,0) 90.57%, rgba(142,198,224,0) 100.00%);
+  }
+  .blob-why {
+    background-image: radial-gradient(circle closest-side, rgba(216,121,75,0.0393) 0.00%, rgba(216,121,75,0.0373) 7.97%, rgba(216,121,75,0.0317) 15.95%, rgba(216,121,75,0.0241) 23.92%, rgba(216,121,75,0.0164) 31.89%, rgba(216,121,75,0.0099) 39.87%, rgba(216,121,75,0.0054) 47.84%, rgba(216,121,75,0.0026) 55.81%, rgba(216,121,75,0.0011) 63.79%, rgba(216,121,75,0) 71.76%, rgba(216,121,75,0) 79.73%, rgba(216,121,75,0) 87.71%, rgba(216,121,75,0) 100.00%);
+  }
+  .blob-company-sky {
+    background-image: radial-gradient(circle closest-side, rgba(91,165,203,0.0989) 0.00%, rgba(91,165,203,0.0985) 5.59%, rgba(91,165,203,0.0972) 11.19%, rgba(91,165,203,0.0945) 16.78%, rgba(91,165,203,0.0896) 22.38%, rgba(91,165,203,0.0818) 27.97%, rgba(91,165,203,0.071) 33.57%, rgba(91,165,203,0.0577) 39.16%, rgba(91,165,203,0.0433) 44.76%, rgba(91,165,203,0.0296) 50.35%, rgba(91,165,203,0.0184) 55.94%, rgba(91,165,203,0.0102) 61.54%, rgba(91,165,203,0.0051) 67.13%, rgba(91,165,203,0.0022) 72.73%, rgba(91,165,203,0.0009) 78.32%, rgba(91,165,203,0) 83.92%, rgba(91,165,203,0) 89.51%, rgba(91,165,203,0) 100.00%);
+  }
+  .blob-company-sunset {
+    background-image: radial-gradient(circle closest-side, rgba(216,121,75,0.0989) 0.00%, rgba(216,121,75,0.0985) 5.59%, rgba(216,121,75,0.0972) 11.19%, rgba(216,121,75,0.0945) 16.78%, rgba(216,121,75,0.0896) 22.38%, rgba(216,121,75,0.0818) 27.97%, rgba(216,121,75,0.071) 33.57%, rgba(216,121,75,0.0577) 39.16%, rgba(216,121,75,0.0433) 44.76%, rgba(216,121,75,0.0296) 50.35%, rgba(216,121,75,0.0184) 55.94%, rgba(216,121,75,0.0102) 61.54%, rgba(216,121,75,0.0051) 67.13%, rgba(216,121,75,0.0022) 72.73%, rgba(216,121,75,0.0009) 78.32%, rgba(216,121,75,0) 83.92%, rgba(216,121,75,0) 89.51%, rgba(216,121,75,0) 100.00%);
+  }
+  .blob-contact {
+    background-image: radial-gradient(circle closest-side, rgba(255,255,255,0.092) 0.00%, rgba(255,255,255,0.0906) 6.30%, rgba(255,255,255,0.0862) 12.60%, rgba(255,255,255,0.0786) 18.90%, rgba(255,255,255,0.0679) 25.20%, rgba(255,255,255,0.0548) 31.50%, rgba(255,255,255,0.0409) 37.80%, rgba(255,255,255,0.0279) 44.09%, rgba(255,255,255,0.0172) 50.39%, rgba(255,255,255,0.0095) 56.69%, rgba(255,255,255,0.0047) 62.99%, rgba(255,255,255,0.0021) 69.29%, rgba(255,255,255,0.0008) 75.59%, rgba(255,255,255,0) 81.89%, rgba(255,255,255,0) 88.19%, rgba(255,255,255,0) 100.00%);
+  }
+
+  /* お問い合わせフォームの入力欄（以前はコンポーネント内の <style jsx> で、
+     読み込み後に遅れて差し込まれていた。最初の表示から同じ見た目にする） */
+  .form-input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: 0.75rem;
+    background: #f3f7fa;
+    border: 2px solid transparent;
+    font-size: 0.95rem;
+    transition:
+      border-color 0.2s,
+      background-color 0.2s;
+    font-family: inherit;
+    color: #1a2b3a;
+  }
+  .form-input:focus {
+    outline: none;
+    border-color: #d8794b;
+    background: #ffffff;
+  }
+
+  /* カードのホバー（About の VALUE・Service・Why・Works）。
+     - 色・枠線・影: 以前の transition-all と同じ時間・曲線。透明度と位置は含めない
+       （スクロール表示のアニメーションと二重に動いてカクつかないようにするため）。
+     - 浮き上がり（translate）: 以前（framer-motion）と同じく、そのカードの表示
+       アニメーションと同じ時間・待ち時間で ease-out。 */
+  .card-hover {
+    --card-hover-duration: 300ms;
+    transition-property: background-color, border-color, color, box-shadow, translate;
+    transition-duration:
+      var(--card-hover-duration), var(--card-hover-duration), var(--card-hover-duration),
+      var(--card-hover-duration), var(--reveal-duration, 0.8s);
+    transition-timing-function:
+      cubic-bezier(0.4, 0, 0.2, 1), cubic-bezier(0.4, 0, 0.2, 1), cubic-bezier(0.4, 0, 0.2, 1),
+      cubic-bezier(0.4, 0, 0.2, 1), cubic-bezier(0, 0, 0.58, 1);
+    transition-delay: 0s, 0s, 0s, 0s, var(--reveal-delay, 0s);
+  }
+  .card-hover--500 {
+    --card-hover-duration: 500ms;
+  }
+}
+
+/* =========================================================================
+   Motion
+   動きはすべて transform / opacity だけを CSS アニメーション／トランジションで
+   動かし、ブラウザの描画スレッド（コンポジタ）で再生させる。
+   読み込み直後や画像のデコード中などにメインスレッドが混み合っても
+   カクつかない。時間・距離・イージングは旧実装（framer-motion）と同じ値。
+   ========================================================================= */
+
+/* --- 開幕（ヘッダー・ヒーロー） -------------------------------------------
+   <body> 先頭のスクリプトが <html> に .js を付け、見出しのフォントが届いたら
+   （最大 1.2 秒）.intro を付ける → ここから再生。JS が無効なら何も隠さない。 */
+html.js .intro-header,
+html.js .intro-char,
+html.js .intro-visual {
+  opacity: 0;
+}
+/* 再生が始まったら最終的な見た目にしておき、そこへ向かうアニメーションを再生する
+   （fill-mode: backwards。再生が終わればアニメーションは外れ、ブラウザが
+   その要素を別レイヤーとして持ち続けることもない） */
+html.js.intro .intro-header,
+html.js.intro .intro-char,
+html.js.intro .intro-visual {
+  opacity: 1;
+}
+html.js.intro .intro-header {
+  animation: intro-header 0.7s ease-out backwards;
+}
+/* 1 行目は左に、2 行目は右に傾いた状態から起き上がる */
+html.js.intro .intro-char {
+  animation: intro-char-l 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--intro-delay, 0s) backwards;
+}
+html.js.intro .intro-char--r {
+  animation-name: intro-char-r;
+}
+html.js.intro .intro-visual {
+  animation: intro-visual 1s ease-out 0.4s backwards;
+}
+/* すべて終わったら外す（.intro-done は <body> 先頭のスクリプトが付ける） */
+html.js.intro.intro-done .intro-header,
+html.js.intro.intro-done .intro-char,
+html.js.intro.intro-done .intro-visual {
+  animation: none;
+}
+@keyframes intro-header {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* キーフレームの中では var() を使わない（古い Safari でも GPU で再生されるように） */
+@keyframes intro-char-l {
+  from {
+    opacity: 0;
+    transform: translateY(60px) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-char-r {
+  from {
+    opacity: 0;
+    transform: translateY(60px) rotate(8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-visual {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- スクロールして画面に入ったらフェードイン ----------------------------
+   [data-reveal] は app/lib/reveal.ts で付け、画面に入ったかどうかは
+   RevealObserver が判定して .is-inview を付ける。
+   画面に入ったら最終的な見た目（opacity: 1）にし、そこへ向かうアニメーションを
+   fill-mode: backwards で再生する。再生が終わればアニメーションは外れる。
+   ※ これらの要素には opacity / transform のトランジションを付けないこと
+   （カードは .card-hover で、色・影と translate だけをトランジションさせている）。 */
+
+/* 再生時間・待ち時間は要素ごとに指定する（入れ子の内側が外側の値を引き継がないよう、既定値に戻す） */
+[data-reveal] {
+  --reveal-duration: 0.8s;
+  --reveal-delay: 0s;
+}
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+}
+/* 表示前も少し下にずらしておく（旧実装と同じく、ずれた位置が画面に入った時点で再生が始まる） */
+html.js [data-reveal='10'] {
+  transform: translateY(10px);
+}
+html.js [data-reveal='30'] {
+  transform: translateY(30px);
+}
+html.js [data-reveal='50'] {
+  transform: translateY(50px);
+}
+html.js [data-reveal='60'] {
+  transform: translateY(60px);
+}
+html.js [data-reveal].is-inview {
+  opacity: 1;
+  transform: none;
+  animation: reveal-40 var(--reveal-duration) ease-out var(--reveal-delay) backwards;
+}
+/* 浮き上がる距離ごとのキーフレーム（data-reveal の値。空は 40px） */
+html.js [data-reveal='10'].is-inview {
+  animation-name: reveal-10;
+}
+html.js [data-reveal='30'].is-inview {
+  animation-name: reveal-30;
+}
+html.js [data-reveal='50'].is-inview {
+  animation-name: reveal-50;
+}
+html.js [data-reveal='60'].is-inview {
+  animation-name: reveal-60;
+}
+/* 再生が終わったら外す（.is-done は RevealObserver が付ける） */
+html.js [data-reveal].is-inview.is-done {
+  animation: none;
+}
+@keyframes reveal-10 {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-30 {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-40 {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-50 {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-60 {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- ヒーローのパララックス（PC のみ） ------------------------------------
+   スクロール量に連動して沈み込み・拡大・フェードアウト（視差効果を減らす設定では
+   フェードアウトだけ）。対応ブラウザでは
+   スクロール連動アニメーションとして描画スレッドで動く（未対応ブラウザは
+   HeroParallaxFallback が同じ動きを再現）。main を overflow: clip にしているのは、
+   overflow: hidden だとスクロール位置の基準がずれてしまうため。 */
+@keyframes hero-parallax {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  80% {
+    opacity: 0;
+  }
+  to {
+    transform: translateY(200px) scale(1.15);
+    opacity: 0;
+  }
+}
+@keyframes hero-parallax-fade {
+  from {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (min-width: 1024px) {
+    .hero-scroll {
+      view-timeline: --hero-scroll block;
+      /* html の scroll-padding-top（固定ヘッダー分）を計算に含めない */
+      view-timeline-inset: 0px;
+    }
+    .hero-parallax {
+      animation: hero-parallax linear both;
+      animation-timeline: --hero-scroll;
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+  }
+  @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+    .hero-parallax {
+      animation-name: hero-parallax-fade;
+    }
+  }
+}
+
+/* --- モバイルメニュー -------------------------------------------------------
+   常に DOM に置いておき、.is-open の付け外しでトランジションさせる。 */
+.menu-overlay {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.3s cubic-bezier(0.25, 0.1, 0.35, 1),
+    visibility 0s linear 0.4s;
+}
+.menu-overlay.is-open {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.3s cubic-bezier(0.25, 0.1, 0.35, 1);
+}
+.menu-panel {
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.menu-overlay.is-open .menu-panel {
+  transform: none;
+}
+/* 項目は開くたびに時間差で入ってくる（ばねのような動き。旧実装の framer-motion の
+   ばね［stiffness 500 / damping 25］との差は最大 1.2px）。linear() は Safari で GPU 再生
+   されないため、cubic-bezier で近似している。
+   閉じるときはパネルが出ていくまで（0.4 秒）そのまま見せてから元に戻す。 */
+.menu-item {
+  opacity: 0;
+  transform: translateX(30px);
+  transition:
+    opacity 0s 0.4s,
+    transform 0s 0.4s;
+}
+.menu-item--up {
+  transform: translateY(20px);
+}
+.menu-overlay.is-open .menu-item {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.3s cubic-bezier(0.25, 0.1, 0.35, 1),
+    transform 0.31s cubic-bezier(0.35, 0.5, 0.1, 1.4);
+  transition-delay: var(--menu-delay, 0s);
+}
+
+/* --- 視差効果を減らす設定の端末 --------------------------------------------
+   動きを止め、ふわっと表示するだけにする（常時ループは motion-safe: で止め、
+   ヒーローのパララックスはフェードアウトだけにする）。 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  html.js.intro .intro-header,
+  html.js.intro .intro-char,
+  html.js.intro .intro-visual,
+  html.js [data-reveal].is-inview {
+    animation-name: fade-in;
+  }
+  html.js [data-reveal][data-reveal] {
+    transform: none;
+  }
+  .menu-panel,
+  .menu-item,
+  .menu-overlay.is-open .menu-panel,
+  .menu-overlay.is-open .menu-item {
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }

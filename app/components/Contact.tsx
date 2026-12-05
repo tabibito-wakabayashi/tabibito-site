@@ -1,8 +1,7 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { useState } from 'react';
-import { useIsMobile } from '../hooks/useIsMobile';
+import { reveal } from '../lib/reveal';
 
 const INQUIRY = [
   'SNS運用代行について',
@@ -15,7 +14,6 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const isMobile = useIsMobile();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -62,24 +60,18 @@ export default function Contact() {
       <div className="absolute inset-0 bg-gradient-to-br from-brand-sky via-brand-sky-dark to-brand-sunset" />
       <div className="absolute inset-0 bg-noise opacity-30 mix-blend-overlay pointer-events-none" />
 
-      <motion.div
-        animate={isMobile ? undefined : { scale: [1, 1.2, 1], x: [0, 40, 0] }}
-        transition={isMobile ? undefined : { duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-20 -left-20 w-72 h-72 rounded-full bg-white/10 blur-3xl pointer-events-none"
-      />
-      <motion.div
-        animate={isMobile ? undefined : { scale: [1, 1.15, 1], x: [0, -40, 0] }}
-        transition={isMobile ? undefined : { duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute bottom-20 -right-20 w-72 h-72 rounded-full bg-white/10 blur-3xl pointer-events-none"
-      />
+      {/* ぼかしフィルタの代わりに同じ見た目のグラデーションを使い、PC では CSS アニメーションでゆっくり揺らす */}
+      <div className="absolute top-20 -left-20 w-72 h-72 pointer-events-none lg:motion-safe:animate-contact-blob-a">
+        <div className="absolute -inset-[237px] blob-contact" />
+      </div>
+      <div className="absolute bottom-20 -right-20 w-72 h-72 pointer-events-none lg:motion-safe:animate-contact-blob-b">
+        <div className="absolute -inset-[237px] blob-contact" />
+      </div>
 
       <div className="section-container relative">
         <div className="grid lg:grid-cols-12 gap-12 items-start">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.8 }}
+          <div
+            {...reveal({ y: 30, margin: '-100px' })}
             className="lg:col-span-5 text-white"
           >
             <div className="section-label !text-white/90">
@@ -95,13 +87,10 @@ export default function Contact() {
               課題がまだ曖昧でも大丈夫です。<br />
               SNS運用・広告・採用まで、まずは今の状況をお聞かせください。
             </p>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+          <div
+            {...reveal({ y: 30, delay: 0.2, margin: '-100px' })}
             className="lg:col-span-7"
           >
             <form
@@ -231,28 +220,9 @@ export default function Contact() {
                 </>
               )}
             </form>
-          </motion.div>
+          </div>
         </div>
       </div>
-
-      <style jsx>{`
-        :global(.form-input) {
-          width: 100%;
-          padding: 0.85rem 1rem;
-          border-radius: 0.75rem;
-          background: #f3f7fa;
-          border: 2px solid transparent;
-          font-size: 0.95rem;
-          transition: all 0.2s;
-          font-family: inherit;
-          color: #1a2b3a;
-        }
-        :global(.form-input:focus) {
-          outline: none;
-          border-color: #d8794b;
-          background: #ffffff;
-        }
-      `}</style>
     </section>
   );
 }

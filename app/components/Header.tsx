@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { Menu, X } from 'lucide-react';
 import Image from 'next/image';
 
@@ -12,9 +11,35 @@ const NAV = [
   { label: 'COMPANY', jp: '会社概要', href: '/#company' },
 ];
 
+/** メニュー項目が時間差で入ってくるときの開始時刻 */
+function menuDelay(seconds: number) {
+  return { '--menu-delay': `${Number(seconds.toFixed(2))}s` } as CSSProperties;
+}
+
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // メニューは初めて開くときに DOM に追加する（それまでは従来どおりページに含めない）
+  const [menuMounted, setMenuMounted] = useState(false);
+  const openWhenMounted = useRef(false);
+  const overlayRef = useRef<HTMLDivElement>(null);
+
+  const openMenu = () => {
+    if (menuMounted) {
+      setOpen(true);
+    } else {
+      openWhenMounted.current = true;
+      setMenuMounted(true);
+    }
+  };
+
+  // 初めて開くときは、閉じた状態を一度確定させてから開く（そうしないと開くアニメーションが再生されない）
+  useLayoutEffect(() => {
+    if (!menuMounted || !openWhenMounted.current) return;
+    openWhenMounted.current = false;
+    overlayRef.current?.getBoundingClientRect();
+    setOpen(true);
+  }, [menuMounted]);
 
   useEffect(() => {
     let ticking = false;
@@ -43,11 +68,9 @@ export default function Header() {
 
   return (
     <>
-      <motion.header
-        initial={{ y: -40, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease: 'easeOut' }}
-        className={`fixed top-0 left-0 right-0 z-50 py-4 transition-[background-color,box-shadow,padding] duration-300 ${
+      {/* .intro-header: 読み込み時に上からフェードイン（globals.css） */}
+      <header
+        className={`intro-header fixed top-0 left-0 right-0 z-50 py-4 transition-[background-color,box-shadow,padding] duration-300 ${
           scrolled
             ? 'bg-white/95 shadow-sm lg:pt-3 lg:pb-6 lg:backdrop-blur-lg lg:bg-white/90'
             : 'bg-transparent lg:pt-5 lg:pb-8'
@@ -86,73 +109,61 @@ export default function Header() {
           </nav>
 
           <button
-            onClick={() => setOpen(true)}
+            onClick={openMenu}
             className="lg:hidden w-11 h-11 rounded-full bg-brand-ink text-white flex items-center justify-center"
             aria-label="メニューを開く"
+            aria-expanded={open}
           >
             <Menu size={20} />
           </button>
         </div>
-      </motion.header>
+      </header>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] lg:hidden"
-          >
-            <motion.div
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'tween', duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-0 bg-gradient-to-br from-brand-sky via-brand-sky-dark to-brand-sunset text-white p-8 flex flex-col"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-en tracking-[0.3em] text-sm">MENU</span>
-                <button
-                  onClick={() => setOpen(false)}
-                  className="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center"
-                  aria-label="メニューを閉じる"
-                >
-                  <X size={20} />
-                </button>
-              </div>
-
-              <nav className="flex-1 flex flex-col justify-center gap-2">
-                {NAV.map((item, i) => (
-                  <motion.a
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    initial={{ opacity: 0, x: 30 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.1 + i * 0.08 }}
-                    className="border-b border-white/20 py-5 flex items-baseline gap-4"
-                  >
-                    <span className="font-en text-3xl font-bold">{item.label}</span>
-                    <span className="text-xs text-white/70">{item.jp}</span>
-                  </motion.a>
-                ))}
-              </nav>
-
-              <motion.a
-                href="/#contact"
+      {/* モバイルメニュー: 初めて開いた後は置いたままにし、開閉は CSS のトランジションで行う（globals.css の .menu-*） */}
+      {menuMounted && (
+        <div
+          ref={overlayRef}
+          className={`menu-overlay fixed inset-0 z-[60] lg:hidden${open ? ' is-open' : ''}`}
+        >
+          <div className="menu-panel absolute inset-0 bg-gradient-to-br from-brand-sky via-brand-sky-dark to-brand-sunset text-white p-8 flex flex-col">
+            <div className="flex items-center justify-between">
+              <span className="font-en tracking-[0.3em] text-sm">MENU</span>
+              <button
                 onClick={() => setOpen(false)}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="inline-flex items-center justify-center gap-2 w-full py-5 bg-white text-brand-ink rounded-full font-bold"
+                className="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center"
+                aria-label="メニューを閉じる"
               >
-                CONTACT
-                <span>→</span>
-              </motion.a>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                <X size={20} />
+              </button>
+            </div>
+
+            <nav className="flex-1 flex flex-col justify-center gap-2">
+              {NAV.map((item, i) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="menu-item border-b border-white/20 py-5 flex items-baseline gap-4"
+                  style={menuDelay(0.1 + i * 0.08)}
+                >
+                  <span className="font-en text-3xl font-bold">{item.label}</span>
+                  <span className="text-xs text-white/70">{item.jp}</span>
+                </a>
+              ))}
+            </nav>
+
+            <a
+              href="/#contact"
+              onClick={() => setOpen(false)}
+              className="menu-item menu-item--up inline-flex items-center justify-center gap-2 w-full py-5 bg-white text-brand-ink rounded-full font-bold"
+              style={menuDelay(0.5)}
+            >
+              CONTACT
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      )}
     </>
   );
 }
