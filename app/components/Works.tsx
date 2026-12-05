@@ -64,7 +64,7 @@ const WORKS: Work[] = [
 
 export default function Works() {
   return (
-    <section id="works" className="relative py-16 md:py-24 bg-white overflow-hidden">
+    <section id="works" className="relative py-16 md:py-24 overflow-hidden">
       <div className="section-container relative">
         <div
           {...reveal({ margin: '-100px' })}

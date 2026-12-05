@@ -11,7 +11,7 @@ const VALUES = [
 
 export default function About() {
   return (
-    <section id="about" className="relative py-16 md:py-24 bg-white overflow-hidden">
+    <section id="about" className="relative py-16 md:py-24 overflow-hidden">
       <div className="section-container relative">
         <div
           {...reveal({ margin: '-100px' })}
@@ -50,7 +50,7 @@ export default function About() {
         {/* Mission card */}
         <div
           {...reveal({ margin: '-100px' })}
-          className="relative rounded-[2rem] overflow-hidden p-10 md:p-16 mb-28 min-h-[20rem] bg-gradient-to-br from-brand-sunset via-brand-sunset-dark to-brand-sky-dark text-white"
+          className="relative rounded-[2rem] overflow-hidden mx-auto w-full md:w-[calc(100%-5rem)] max-w-5xl p-10 md:p-12 lg:p-16 mb-28 min-h-[20rem] bg-gradient-to-br from-brand-sunset via-brand-sunset-dark to-brand-sky-dark text-white"
         >
           <div className="absolute inset-0 bg-noise opacity-30 mix-blend-overlay pointer-events-none" />
           <div
@@ -68,7 +68,7 @@ export default function About() {
             <span className="font-en text-xs tracking-[0.3em] font-bold opacity-80">
               MISSION / 使命
             </span>
-            <div className="mt-4 font-display font-black leading-tight text-xl md:text-[clamp(1rem,2vw,2rem)]">
+            <div className="mt-4 font-display font-black leading-tight text-xl md:text-[clamp(1rem,1.9vw,1.5rem)]">
               “もし、あの出会いがなかったら…”と思われる特別な存在であり続ける。
             </div>
             <p className="mt-8 text-base md:text-lg leading-loose opacity-90 max-w-3xl">
@@ -82,7 +82,7 @@ export default function About() {
         {/* Vision card */}
         <div
           {...reveal({ margin: '-100px' })}
-          className="relative rounded-[2rem] overflow-hidden p-10 md:p-16 mb-28 min-h-[20rem] bg-gradient-to-br from-brand-sky via-brand-sky-dark to-brand-sunset text-white"
+          className="relative rounded-[2rem] overflow-hidden mx-auto w-full md:w-[calc(100%-5rem)] max-w-5xl p-10 md:p-12 lg:p-16 mb-28 min-h-[20rem] bg-gradient-to-br from-brand-sky via-brand-sky-dark to-brand-sunset text-white"
         >
           <div className="absolute inset-0 bg-noise opacity-30 mix-blend-overlay pointer-events-none" />
           <div
@@ -100,7 +100,7 @@ export default function About() {
             <span className="font-en text-xs tracking-[0.3em] font-bold opacity-80">
               VISION / 目指す世界
             </span>
-            <div className="mt-4 font-display font-black leading-tight text-xl md:text-[clamp(1rem,2vw,2rem)]">
+            <div className="mt-4 font-display font-black leading-tight text-xl md:text-[clamp(1rem,1.9vw,1.5rem)]">
               “らしさ”が輝く世界を。
             </div>
             <p className="mt-8 text-base md:text-lg leading-loose opacity-90 max-w-3xl">
@@ -116,7 +116,7 @@ export default function About() {
         {/* Value card */}
         <div
           {...reveal({ margin: '-100px' })}
-          className="relative rounded-[2rem] overflow-hidden p-10 md:p-16 mb-28 min-h-[20rem] bg-gradient-to-bl from-brand-sunset via-brand-sunset-dark to-brand-sky text-white"
+          className="relative rounded-[2rem] overflow-hidden mx-auto w-full md:w-[calc(100%-5rem)] max-w-5xl p-10 md:p-12 lg:p-16 mb-28 min-h-[20rem] bg-gradient-to-bl from-brand-sunset via-brand-sunset-dark to-brand-sky text-white"
         >
           <div className="absolute inset-0 bg-noise opacity-30 mix-blend-overlay pointer-events-none" />
           <div
@@ -134,7 +134,7 @@ export default function About() {
             <span className="font-en text-xs tracking-[0.3em] font-bold opacity-80">
               VALUE / 行動指針
             </span>
-            <div className="mt-4 font-display font-black leading-tight text-xl md:text-[clamp(1rem,2vw,2rem)]">
+            <div className="mt-4 font-display font-black leading-tight text-xl md:text-[clamp(1rem,1.9vw,1.5rem)]">
               応援される人になるために、自ら応援する人になる。
             </div>
 
@@ -145,7 +145,7 @@ export default function About() {
                   {...reveal({ y: 30, duration: 0.5, delay: i * 0.08 })}
                   className="group bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 md:p-6 hover:bg-white hover:text-brand-ink hover:[translate:0_-8px] card-hover cursor-default"
                 >
-                  <div className="font-en text-[10px] tracking-widest opacity-70">
+                  <div className="font-en text-[10px] tracking-widest opacity-70 md:min-h-[2lh] xl:min-h-0">
                     {String(i + 1).padStart(2, '0')} / {v.en}
                   </div>
                   <div className="font-display font-black text-2xl md:text-3xl mt-2">

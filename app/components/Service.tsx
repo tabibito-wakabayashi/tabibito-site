@@ -57,7 +57,7 @@ const SERVICES: Service[] = [
 
 export default function Service() {
   return (
-    <section id="service" className="relative py-16 md:py-24 bg-white overflow-hidden">
+    <section id="service" className="relative py-16 md:py-24 overflow-hidden">
       <div className="section-container relative">
         <div
           {...reveal({ margin: '-100px' })}

@@ -30,7 +30,7 @@ const REASONS = [
 
 export default function Why() {
   return (
-    <section className="relative py-16 md:py-24 bg-white overflow-hidden">
+    <section className="relative py-16 md:py-24 overflow-hidden">
       <div className="absolute bottom-20 left-10 w-32 h-32 pointer-events-none">
         <div className="absolute -inset-[237px] blob-why" />
       </div>
