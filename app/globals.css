@@ -176,10 +176,9 @@
    ========================================================================= */
 
 /* --- 開幕（ヘッダー・ヒーロー） -------------------------------------------
-   <body> 先頭のスクリプトが <html> に .js を付け、見出しのフォントが届いたら
+   <body> 先頭のスクリプトが <html> に .js を付け、PC のヘッダーのフォントが届いたら
    （最大 1.2 秒）.intro を付ける → ここから再生。JS が無効なら何も隠さない。 */
 html.js .intro-header,
-html.js .intro-char,
 html.js .intro-visual {
   opacity: 0;
 }
@@ -187,27 +186,36 @@ html.js .intro-visual {
    （fill-mode: backwards。再生が終わればアニメーションは外れ、ブラウザが
    その要素を別レイヤーとして持ち続けることもない） */
 html.js.intro .intro-header,
-html.js.intro .intro-char,
 html.js.intro .intro-visual {
   opacity: 1;
 }
 html.js.intro .intro-header {
   animation: intro-header 0.7s ease-out backwards;
 }
-/* 1 行目は左に、2 行目は右に傾いた状態から起き上がる */
-html.js.intro .intro-char {
-  animation: intro-char-l 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--intro-delay, 0s) backwards;
-}
-html.js.intro .intro-char--r {
-  animation-name: intro-char-r;
-}
 html.js.intro .intro-visual {
   animation: intro-visual 1s ease-out 0.4s backwards;
 }
+/* 見出しの手書き（app/components/HeroTitle.tsx）。
+   太いペンの線を文字の形で切り抜いてあり、その線を 1 画ずつ書き順どおりに伸ばす。
+   線は pathLength="1"（長さ 1）なので、点線の「線 1・すき間 2」をずらす量を
+   1.01 → 0 と動かすと、書き始めから線が伸びていく（ずらす量 0 で全部見える）。
+   書き始めと書く時間は 1 画ずつ --hand-delay / --hand-dur で渡す。
+   ※ 線を伸ばす動きだけは transform / opacity で表せないため、描画し直しながら再生する
+   （開幕の数秒・見出しの小さな範囲だけなので負担は小さい）。 */
+.hand-stroke {
+  stroke-dasharray: 1 2;
+}
+html.js .hand-stroke {
+  stroke-dashoffset: 1.01;
+}
+html.js.intro .hand-stroke {
+  stroke-dashoffset: 0;
+  animation: hand-stroke var(--hand-dur, 0.1s) cubic-bezier(0.35, 0, 0.25, 1) var(--hand-delay, 0s) backwards;
+}
 /* すべて終わったら外す（.intro-done は <body> 先頭のスクリプトが付ける） */
 html.js.intro.intro-done .intro-header,
-html.js.intro.intro-done .intro-char,
-html.js.intro.intro-done .intro-visual {
+html.js.intro.intro-done .intro-visual,
+html.js.intro.intro-done .hand-stroke {
   animation: none;
 }
 @keyframes intro-header {
@@ -220,25 +228,12 @@ html.js.intro.intro-done .intro-visual {
     transform: none;
   }
 }
-/* キーフレームの中では var() を使わない（古い Safari でも GPU で再生されるように） */
-@keyframes intro-char-l {
+@keyframes hand-stroke {
   from {
-    opacity: 0;
-    transform: translateY(60px) rotate(-8deg);
+    stroke-dashoffset: 1.01;
   }
   to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes intro-char-r {
-  from {
-    opacity: 0;
-    transform: translateY(60px) rotate(8deg);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+    stroke-dashoffset: 0;
   }
 }
 @keyframes intro-visual {
@@ -457,8 +452,8 @@ html.js [data-reveal].is-inview.is-done {
     scroll-behavior: auto;
   }
   html.js.intro .intro-header,
-  html.js.intro .intro-char,
   html.js.intro .intro-visual,
+  html.js.intro .hand-stroke,
   html.js [data-reveal].is-inview {
     animation-name: fade-in;
   }
