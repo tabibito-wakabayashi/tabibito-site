@@ -25,6 +25,10 @@ const config: Config = {
         sans: ['var(--font-noto-sans-jp)', 'system-ui', 'sans-serif'],
         display: ['var(--font-zen-kaku)', 'var(--font-noto-sans-jp)', 'sans-serif'],
         en: ['var(--font-space-grotesk)', 'sans-serif'],
+        // トップの見出しの手書きフォント（見出しの文字だけを収録。app/layout.tsx 参照）。
+        // Google フォントの変数（--font-zen-kaku など）は読み込みに失敗すると空になり、
+        // それを含む指定ごと無効になるため、サイト内のファイルだけに頼る
+        hand: ['var(--font-tegaki-zatsu)', 'sans-serif'],
       },
       animation: {
         'marquee': 'marquee 30s linear infinite',

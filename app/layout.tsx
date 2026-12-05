@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Noto_Sans_JP, Zen_Kaku_Gothic_New, Space_Grotesk } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 
 const notoSansJp = Noto_Sans_JP({
@@ -24,6 +25,27 @@ const spaceGrotesk = Space_Grotesk({
   variable: '--font-space-grotesk',
   display: 'swap',
   preload: false,
+});
+
+/**
+ * トップの見出し用の手書きフォント「851手書き雑フォント」（作者: 8:51:22 pm）。
+ * 利用規約で Web フォントへの変換・改変・商用利用が認められている
+ * （https://pm85122.onamae.jp/851fontTerm.html）。
+ * 元のファイルは約 27MB あるため、見出しの文字（HERO_TITLE_TEXT）だけを取り出している。
+ * 見出しの文言を変えたら、元のフォント（https://pm85122.onamae.jp/851fontpage.html）から作り直す:
+ *   python3 -m fontTools.subset 851tegaki_zatsu_normal_0883.ttf --text="“らしさ”が輝く世界を。" \
+ *     --flavor=woff2 --no-hinting --desubroutinize --output-file=app/fonts/851tegaki-zatsu-hero.woff2
+ */
+const tegakiZatsu = localFont({
+  src: './fonts/851tegaki-zatsu-hero.woff2',
+  weight: '400',
+  variable: '--font-tegaki-zatsu',
+  display: 'swap',
+  // 見出しの 11 文字だけの小さなファイル（約 3KB）なので、最初に読み込む
+  preload: true,
+  // 代わりのフォントは tailwind の font-hand で指定する
+  fallback: [],
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -76,14 +98,14 @@ const introScript = `(function(){var d=document.documentElement,w=window,s=0,q=0
 )},${JSON.stringify(NAV_TEXT)}),f.load(${JSON.stringify(
   `700 16px ${webFontFamily(notoSansJp.style.fontFamily)}`,
 )},${JSON.stringify(NAV_BUTTON_TEXT)}))}if(location.pathname==='/')l.push(f.load(${JSON.stringify(
-  `900 16px ${webFontFamily(zenKaku.style.fontFamily)}`,
+  `400 16px ${webFontFamily(tegakiZatsu.style.fontFamily)}`,
 )},${JSON.stringify(HERO_TITLE_TEXT)}));Promise.all(l).then(go,go)}catch(e){go()}setTimeout(function(){if(!w.__revealReady&&document.querySelector('[data-reveal]'))d.classList.remove('js')},8000)})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="ja"
-      className={`${notoSansJp.variable} ${zenKaku.variable} ${spaceGrotesk.variable}`}
+      className={`${notoSansJp.variable} ${zenKaku.variable} ${spaceGrotesk.variable} ${tegakiZatsu.variable}`}
       // <body> 先頭のスクリプトが .js / .intro を付けるため
       suppressHydrationWarning
     >

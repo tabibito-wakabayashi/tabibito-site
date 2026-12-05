@@ -9,6 +9,15 @@ function charDelay(delay: number) {
   return { '--intro-delay': `${Number(delay.toFixed(2))}s` } as CSSProperties;
 }
 
+/**
+ * 見出しの手書きフォント（851手書き雑フォント）は “ ” が全角幅の真ん中にあり、
+ * 前後が大きく空くため、詰めて表示する
+ */
+const QUOTE_SPACING: Record<string, CSSProperties> = {
+  '“': { marginLeft: '-0.3em', marginRight: '-0.3em' },
+  '”': { marginLeft: '-0.3em', marginRight: '-0.25em' },
+};
+
 export default function Hero() {
   const title1 = '“らしさ”が'.split('');
   const title2 = '輝く世界を。'.split('');
@@ -50,13 +59,13 @@ export default function Hero() {
       <div className="hero-parallax section-container relative z-10 w-full">
         <div className="grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 min-w-0">
-            <h1 className="font-display font-black tracking-tight leading-[1.1] pb-2">
+            <h1 className="font-hand font-normal tracking-tight leading-[1.1] pb-2">
               <div className="text-[clamp(2rem,11.5vw,5rem)] md:text-[clamp(3.5rem,8vw,5.25rem)] lg:text-[clamp(3.5rem,6vw,5.25rem)] flex flex-nowrap whitespace-nowrap">
                 {title1.map((char, i) => (
                   <span
                     key={`t1-${i}`}
                     className="intro-char inline-block text-brand-ink"
-                    style={charDelay(0.1 + i * 0.06)}
+                    style={{ ...charDelay(0.1 + i * 0.06), ...QUOTE_SPACING[char] }}
                   >
                     {char}
                   </span>
