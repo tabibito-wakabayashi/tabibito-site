@@ -33,6 +33,9 @@ const BLOBS: { className: string; tone: string; top?: string }[] = [
   { className: `${LEFT} ${SKY}`, tone: 'blob-hero-sky', top: '74%' },
   // 最後は下端（COMPANY との境目）にかからない位置で消えるようにする
   { className: `${RIGHT} ${SUNSET}`, tone: 'blob-hero-sunset', top: '82%' },
+  // WORKS 左下（CASE 03 の横）のくすんだ青。右のオレンジと釣り合わせる。
+  // 画面幅で高さが変わっても同じ所に来るよう下端から置き、境目の手前で消える距離をとる
+  { className: `bottom-40 ${LEFT} ${SKY}`, tone: 'blob-dusty-blue' },
 ];
 
 export default function SectionWash() {
