@@ -1,9 +1,9 @@
 /**
- * ABOUT〜WORKS の背景。トップ（Hero）と同じ青・オレンジのぼかしを、
+ * ABOUT〜WORKS の背景。青・オレンジのぼかしを、
  * 4 セクションをまたぐ 1 枚の層として敷く（セクションの境目で色が途切れない）。
  * 各セクションは背景色を持たず、この層が透けて見える。
  *
- * ぼかしは Hero と同じ .blob-hero-*（ぼかしフィルタと同じ見た目のグラデーション）を使う。
+ * ぼかしは .blob-hero-*（ぼかしフィルタと同じ見た目のグラデーション）を使う。
  * 静止したグラデーションなので、スクロール中の再計算は発生しない。
  */
 
@@ -14,13 +14,13 @@ const LEFT = '-left-32 lg:-left-40';
 const RIGHT = '-right-32 lg:-right-40';
 
 const BLOBS: { className: string; tone: string; top?: string }[] = [
-  // Hero 下端のぼかし（水色）の続き。Hero 側で切れている部分をここでつなぐ
+  // ヒーローとの境目にかかる水色のぼかし（上半分はこの層の外で切れる）
   {
     className:
       '-top-[130px] left-[calc(40%-130px)] w-[260px] h-[260px] lg:-top-[320px] lg:left-1/3 lg:w-[480px] lg:h-[480px]',
     tone: 'blob-hero-sky-light',
   },
-  // PC: Hero 右下のオレンジの続き。スマホの Hero 下端にはオレンジがないので、境目から離して置く
+  // PC: 境目の右上にかかるオレンジ。スマホは境目から離して置く
   { className: `top-40 lg:-top-72 ${RIGHT} ${SUNSET}`, tone: 'blob-hero-sunset' },
   { className: `${LEFT} ${SKY}`, tone: 'blob-hero-sky', top: '9%' },
   { className: `${RIGHT} ${SUNSET}`, tone: 'blob-hero-sunset', top: '17%' },
@@ -53,6 +53,8 @@ export default function SectionWash() {
           <div className={`absolute -inset-[237px] ${blob.tone}`} />
         </div>
       ))}
+      {/* 上端: ヒーロー（下端は白）との境目で、ぼかしが途中から急に始まらないよう白から立ち上げる */}
+      <div className="absolute inset-x-0 top-0 h-48 lg:h-72 bg-gradient-to-b from-white to-white/0" />
     </div>
   );
 }

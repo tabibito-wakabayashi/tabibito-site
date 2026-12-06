@@ -35,7 +35,6 @@ const config: Config = {
         'gradient-x': 'gradient-x 8s ease infinite',
         'blob': 'blob 14s ease-in-out infinite',
         // 常時ループする装飾（PC のみ・lg:motion-safe: で使用）。transform だけを動かす
-        'hero-float': 'hero-float 6s ease-in-out infinite',
         'spin-40': 'spin 40s linear infinite',
         'spin-40-reverse': 'spin 40s linear infinite reverse',
         'contact-blob-a': 'contact-blob-a 14s ease-in-out infinite',
@@ -58,10 +57,6 @@ const config: Config = {
           '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
           '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
           '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
-        },
-        'hero-float': {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-14px)' },
         },
         'contact-blob-a': {
           '0%, 100%': { transform: 'translateX(0) scale(1)' },

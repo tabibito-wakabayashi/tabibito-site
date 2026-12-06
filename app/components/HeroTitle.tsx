@@ -47,10 +47,10 @@ const VIEW_HEIGHT = LINE_HEIGHT * EM;
 const VIEW_BOX = `0 ${VIEW_TOP} ${EM} ${VIEW_HEIGHT}`;
 
 /**
- * 2 行目の色（以前の bg-gradient-to-br from-brand-sky to-brand-sunset と同じ）。
- * 1 文字の箱（幅 1em × 行の高さ）の左上 → 右下へのグラデーション。
+ * 2 行目の色。1 文字の箱（幅 1em × 行の高さ）の左上 → 右下へ、水色 → オレンジのグラデーション。
+ * 水色は、背景の動画の空に溶けないよう濃い水色（brand-sky-dark）にしている。
  */
-const SKY = '#5BA5CB';
+const SKY = '#3D87AB';
 const SUNSET = '#D8794B';
 const GRADIENT = (() => {
   const w = EM;
@@ -97,8 +97,9 @@ export default function HeroTitle() {
         <span
           key={row}
           aria-hidden="true"
+          // PC は背景の動画の人物の顔にかからない大きさ（最大 76px）
           className={
-            'text-[clamp(2rem,11.5vw,5rem)] md:text-[clamp(3.5rem,8vw,5.25rem)] lg:text-[clamp(3.5rem,6vw,5.25rem)] flex flex-nowrap' +
+            'text-[clamp(2rem,11.5vw,5rem)] md:text-[clamp(3.5rem,8vw,5.25rem)] lg:text-[clamp(3.5rem,5.2vw,4.75rem)] flex flex-nowrap' +
             (row === 1 ? ' pl-[1.2em] md:pl-[1.5em]' : '')
           }
         >
