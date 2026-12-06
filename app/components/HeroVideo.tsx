@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Pause, Play } from 'lucide-react';
 import HeroParallaxFallback from './HeroParallaxFallback';
 
 /**
@@ -18,14 +17,15 @@ const PORTRAIT = '(max-aspect-ratio: 2/3)';
  *   （public/videos/。PC 用 1920×1080 と、スマホ用に人物の周りを切り抜いた 720×1080）。
  * - 開幕（<html> の .intro）に合わせて再生を始める。それまでと、自動再生できないとき
  *   （iPhone の省電力モードなど）は、動画の最初の場面の静止画を見せる。
- * - 画面から外れたら止めて描画もやめる。「視差効果を減らす」設定では再生しない（ボタンで再生できる）。
+ * - 画面から外れたら止めて描画もやめる。「視差効果を減らす」設定では再生しない（静止画のまま）。
+ * - 一時停止／再生ボタンは置かない。
  */
 export default function HeroVideo({ children }: { children: ReactNode }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const [ready, setReady] = useState(false);
-  const [paused, setPaused] = useState(false);
+  // 再生しないと決まったら true（「視差効果を減らす」設定、または自動再生できない環境）
   const pausedRef = useRef(false);
   const startedRef = useRef(false);
   const inViewRef = useRef(true);
@@ -42,16 +42,14 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       pausedRef.current = true;
-      setPaused(true);
     }
 
     const tryPlay = () => {
       if (!startedRef.current || pausedRef.current || !inViewRef.current) return;
       video.play().catch((error: unknown) => {
-        // 自動再生できない環境では静止画のまま。ボタンを「再生」にして、押せば再生できるようにする
+        // 自動再生できない環境では静止画のまま（何度も再生を試さない）
         if (error instanceof DOMException && error.name === 'NotAllowedError') {
           pausedRef.current = true;
-          setPaused(true);
         }
       });
     };
@@ -105,20 +103,6 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const togglePlayback = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    const next = !pausedRef.current;
-    pausedRef.current = next;
-    setPaused(next);
-    if (next) {
-      video.pause();
-    } else {
-      startedRef.current = true;
-      video.play().catch(() => {});
-    }
-  };
-
   return (
     <div className="hero-root">
       {/* 画面に固定した動画。.intro-visual: 開幕でふわっと現れる（globals.css） */}
@@ -164,15 +148,6 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
           <span className="hero-scroll-cue-label font-en">SCROLL</span>
           <span className="hero-scroll-cue-line" />
         </div>
-
-        <button
-          type="button"
-          onClick={togglePlayback}
-          className="hero-ctrl"
-          aria-label={paused ? '背景の動画を再生する' : '背景の動画を一時停止する'}
-        >
-          {paused ? <Play size={15} strokeWidth={2.4} /> : <Pause size={15} strokeWidth={2.4} />}
-        </button>
 
         <HeroParallaxFallback />
       </section>

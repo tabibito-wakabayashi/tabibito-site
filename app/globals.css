@@ -596,38 +596,6 @@ html.js [data-reveal].is-inview.is-done {
   }
 }
 
-/* 動画の一時停止／再生ボタン（スマホ: 右上 / PC: 右下） */
-.hero-ctrl {
-  position: absolute;
-  z-index: 10;
-  right: 1.25rem;
-  top: 5.25rem;
-  width: 2.5rem;
-  height: 2.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  color: #1a2b3a;
-  background-color: rgb(255 255 255 / 0.7);
-  border: 1px solid rgb(26 43 58 / 0.15);
-  transition: background-color 0.2s;
-}
-.hero-ctrl:hover {
-  background-color: #fff;
-}
-.hero-ctrl:focus-visible {
-  outline: 2px solid #d8794b;
-  outline-offset: 2px;
-}
-@media (min-width: 1024px) {
-  .hero-ctrl {
-    top: auto;
-    bottom: 2.25rem;
-    right: clamp(1.25rem, 2.6vw, 2.75rem);
-  }
-}
-
 /* --- モバイルメニュー -------------------------------------------------------
    常に DOM に置いておき、.is-open の付け外しでトランジションさせる。 */
 .menu-overlay {
