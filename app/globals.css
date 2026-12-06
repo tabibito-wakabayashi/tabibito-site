@@ -19,7 +19,7 @@
     @apply bg-brand-sunset text-white;
   }
 
-  /* Custom scrollbar */
+  /* スクロールバー（半透明のグレー） */
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -62,12 +62,12 @@
            border-2 border-brand-ink hover:bg-brand-ink hover:text-white transition-all duration-300;
   }
 
-  /* Noise texture */
+  /* ざらつき（ノイズ）の質感 */
   .bg-noise {
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.4'/%3E%3C/svg%3E");
   }
 
-  /* Soft colour blobs.
+  /* ぼかしの円。
      「rounded-full + blur-3xl（64px のぼかしフィルタ）」と画素単位で同じ見た目になる
      グラデーション。フィルタと違い、スクロールや周りのアニメーションのたびに
      GPU でぼかしを計算し直す必要がない。要素は元の円より 237px ずつ外側に広げて使う
@@ -98,8 +98,8 @@
     background-image: radial-gradient(circle closest-side, rgba(255,255,255,0.092) 0.00%, rgba(255,255,255,0.0906) 6.30%, rgba(255,255,255,0.0862) 12.60%, rgba(255,255,255,0.0786) 18.90%, rgba(255,255,255,0.0679) 25.20%, rgba(255,255,255,0.0548) 31.50%, rgba(255,255,255,0.0409) 37.80%, rgba(255,255,255,0.0279) 44.09%, rgba(255,255,255,0.0172) 50.39%, rgba(255,255,255,0.0095) 56.69%, rgba(255,255,255,0.0047) 62.99%, rgba(255,255,255,0.0021) 69.29%, rgba(255,255,255,0.0008) 75.59%, rgba(255,255,255,0) 81.89%, rgba(255,255,255,0) 88.19%, rgba(255,255,255,0) 100.00%);
   }
 
-  /* お問い合わせフォームの入力欄（以前はコンポーネント内の <style jsx> で、
-     読み込み後に遅れて差し込まれていた。最初の表示から同じ見た目にする） */
+  /* お問い合わせフォームの入力欄（app/components/Contact.tsx）。
+     最初の表示から同じ見た目になるよう、ここで定義する */
   .form-input {
     width: 100%;
     padding: 0.85rem 1rem;
@@ -120,10 +120,11 @@
   }
 
   /* カードのホバー（About の VALUE・Service・Why・Works）。
-     - 色・枠線・影: 以前の transition-all と同じ時間・曲線。透明度と位置は含めない
-       （スクロール表示のアニメーションと二重に動いてカクつかないようにするため）。
-     - 浮き上がり（translate）: 以前（framer-motion）と同じく、そのカードの表示
-       アニメーションと同じ時間・待ち時間で ease-out。 */
+     - 色・枠線・影: 300ms（.card-hover--500 は 500ms）。曲線は Tailwind の transition と同じ。
+       透明度と位置は含めない（スクロール表示のアニメーションと二重に動いてカクつかないようにするため）。
+     - 浮き上がり（translate）: そのカードのスクロール表示と同じ時間・待ち時間
+       （--reveal-duration / --reveal-delay）で ease-out。ホバーでも待ち時間が入るのは、
+       CSS に移す前（8260f6c より前。framer-motion）の動きに合わせているため。 */
   .card-hover {
     --card-hover-duration: 300ms;
     transition-property: background-color, border-color, color, box-shadow, translate;
@@ -141,11 +142,11 @@
 }
 
 /* =========================================================================
-   Motion
+   動き
    動きはすべて transform / opacity だけを CSS アニメーション／トランジションで
    動かし、ブラウザの描画スレッド（コンポジタ）で再生させる。
    読み込み直後や画像のデコード中などにメインスレッドが混み合っても
-   カクつかない。時間・距離・イージングは旧実装（framer-motion）と同じ値。
+   カクつかない。時間・距離・イージングは、CSS に移す前（8260f6c より前。framer-motion）の動きと同じ値。
    ========================================================================= */
 
 /* --- 開幕（ヘッダー・ヒーロー） -------------------------------------------
@@ -238,7 +239,8 @@ html.js [data-reveal] {
   opacity: 0;
   transform: translateY(40px);
 }
-/* 表示前も少し下にずらしておく（旧実装と同じく、ずれた位置が画面に入った時点で再生が始まる） */
+/* 表示前も少し下にずらしておく（画面に入ったかどうかはこのずれた位置で判定され、
+   8260f6c より前と同じタイミングで再生が始まる） */
 html.js [data-reveal='10'] {
   transform: translateY(10px);
 }
@@ -583,7 +585,8 @@ html.js [data-reveal].is-inview.is-done {
 }
 
 /* --- モバイルメニュー -------------------------------------------------------
-   常に DOM に置いておき、.is-open の付け外しでトランジションさせる。 */
+   初めて開いたときに DOM に追加し（Header.tsx）、その後は置いたまま
+   .is-open の付け外しでトランジションさせる。 */
 .menu-overlay {
   visibility: hidden;
   opacity: 0;
@@ -603,7 +606,7 @@ html.js [data-reveal].is-inview.is-done {
 .menu-overlay.is-open .menu-panel {
   transform: none;
 }
-/* 項目は開くたびに時間差で入ってくる（ばねのような動き。旧実装の framer-motion の
+/* 項目は開くたびに時間差で入ってくる（ばねのような動き。8260f6c より前に使っていた framer-motion の
    ばね［stiffness 500 / damping 25］との差は最大 1.2px）。linear() は Safari で GPU 再生
    されないため、cubic-bezier で近似している。
    閉じるときはパネルが出ていくまで（0.4 秒）そのまま見せてから元に戻す。 */

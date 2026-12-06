@@ -33,7 +33,7 @@ function afterVisibleDelay(fn: () => void, isCancelled: () => boolean) {
 
 /**
  * [data-reveal] の要素が画面に入ったら .is-inview を付け、CSS アニメーションを再生させる。
- * 一度表示したら監視をやめる（従来の whileInView + once と同じ挙動）。
+ * 一度表示したら監視をやめる（画面から出て戻っても、もう一度は再生しない）。
  * rootMargin ごとに IntersectionObserver を 1 つだけ作り、ページ全体で共有する。
  */
 export default function RevealObserver() {

@@ -13,7 +13,7 @@ function menuDelay(seconds: number) {
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  // メニューは初めて開くときに DOM に追加する（それまでは従来どおりページに含めない）
+  // メニューは初めて開くときに DOM に追加する（それまではページの HTML に含めない）
   const [menuMounted, setMenuMounted] = useState(false);
   const openWhenMounted = useRef(false);
   const overlayRef = useRef<HTMLDivElement>(null);

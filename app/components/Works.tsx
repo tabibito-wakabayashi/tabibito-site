@@ -7,6 +7,10 @@ type Work = {
   title: string;
   summary: string;
   metrics: { label: string; value: string }[];
+  /**
+   * 事例の下に小さく出す注記（例:「※自社調査による中央値です。成果には個人差があります」）。
+   * 数値に打ち消しの注記が必要なとき（景品表示法・審査など）に使う。今はどの事例にも入れていない
+   */
   note?: string;
   image: string;
   tag: string;

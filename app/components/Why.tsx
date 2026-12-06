@@ -52,7 +52,7 @@ export default function Why() {
           </p>
         </div>
 
-        {/* Reasons grid */}
+        {/* 選ばれる理由のカード */}
         <div className="flex flex-wrap justify-center gap-5">
           {REASONS.map((r, i) => (
             <div
