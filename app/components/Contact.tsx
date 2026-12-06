@@ -157,8 +157,8 @@ export default function Contact() {
                     </Field>
                   </div>
 
-                  <Field label="お問い合わせ種別" required className="mt-5">
-                    <div className="flex flex-wrap gap-2">
+                  <Field label="お問い合わせ種別" required className="mt-5" labelId="contact-inquiry-label">
+                    <div className="flex flex-wrap gap-2" role="radiogroup" aria-labelledby="contact-inquiry-label">
                       {INQUIRY.map((item, i) => (
                         <label key={i} className="cursor-pointer">
                           <input
@@ -233,22 +233,41 @@ function Field({
   children,
   className = '',
   htmlFor,
+  labelId,
 }: {
   label: string;
   required?: boolean;
   children: React.ReactNode;
   className?: string;
+  /** 入力欄が 1 つのとき: その入力欄の id（<label> と結び付ける） */
   htmlFor?: string;
+  /** 選択肢のまとまり（ラジオボタン）のとき: 見出しに付ける id（まとまりの aria-labelledby で指す） */
+  labelId?: string;
 }) {
+  const text = (
+    <>
+      {label}
+      {required && <span className="ml-1 text-brand-sunset">*</span>}
+    </>
+  );
   return (
     <div className={className}>
-      <label
-        htmlFor={htmlFor}
-        className="block text-xs font-bold tracking-widest text-brand-ink/70 mb-2"
-      >
-        {label}
-        {required && <span className="ml-1 text-brand-sunset">*</span>}
-      </label>
+      {htmlFor ? (
+        <label
+          htmlFor={htmlFor}
+          className="block text-xs font-bold tracking-widest text-brand-ink/70 mb-2"
+        >
+          {text}
+        </label>
+      ) : (
+        // 結び付ける入力欄が 1 つではないので <label> にしない（矢印のカーソルは <label> と同じ）
+        <div
+          id={labelId}
+          className="block text-xs font-bold tracking-widest text-brand-ink/70 mb-2 cursor-default"
+        >
+          {text}
+        </div>
+      )}
       {children}
     </div>
   );

@@ -82,7 +82,7 @@ export default function Header() {
               src="/images/logo-horizontal.png"
               alt="株式会社たびびと"
               width={160}
-              height={40}
+              height={44}
               className="h-8 md:h-10 w-auto transition-transform group-hover:scale-105"
               priority
             />

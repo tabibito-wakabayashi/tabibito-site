@@ -10,9 +10,12 @@ export default function Footer() {
             <Image
               src="/images/logo-horizontal.png"
               alt="株式会社たびびと"
-              width={180}
+              width={160}
               height={44}
               className="h-10 w-auto"
+              // ヘッダーと同じ画像（読み込み済みのものが使われる）なので、遅延読み込みにしない。
+              // 遅延読み込みのままだと、幅を w-auto にしているため Chrome が警告を出す
+              loading="eager"
             />
             <p className="mt-6 text-sm text-brand-ink/70 leading-loose max-w-sm">
               “らしさ”と可能性に寄り添い、
