@@ -9,12 +9,9 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          white: '#FFFFFF',
           sky: '#5BA5CB',
-          'sky-light': '#8EC6E0',
           'sky-dark': '#3D87AB',
           sunset: '#D8794B',
-          'sunset-light': '#E89670',
           'sunset-dark': '#B55F33',
           ink: '#1A2B3A',
           cream: '#FBF7F2',
