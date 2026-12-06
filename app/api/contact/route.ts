@@ -15,19 +15,28 @@ export async function POST(req: Request) {
     );
   }
 
-  let payload: Record<string, string>;
+  let body: unknown;
   try {
-    payload = await req.json();
+    body = await req.json();
   } catch {
     return NextResponse.json({ ok: false, error: 'Invalid JSON.' }, { status: 400 });
   }
 
-  const name = (payload.name ?? '').trim();
-  const company = (payload.company ?? '').trim();
-  const email = (payload.email ?? '').trim();
-  const tel = (payload.tel ?? '').trim();
-  const inquiry = (payload.inquiry ?? '').trim();
-  const message = (payload.message ?? '').trim();
+  // フォーム以外から送られた、形の違うデータ（null や数値など）でも落ちないようにする。
+  // 文字列でない値は未入力として扱う。1 行の項目は改行を空白にする（件名などに改行が入らないように）
+  const payload = (typeof body === 'object' && body !== null ? body : {}) as Record<string, unknown>;
+  const field = (key: string, multiline = false) => {
+    const value = payload[key];
+    if (typeof value !== 'string') return '';
+    return (multiline ? value : value.replace(/[\r\n]+/g, ' ')).trim();
+  };
+
+  const name = field('name');
+  const company = field('company');
+  const email = field('email');
+  const tel = field('tel');
+  const inquiry = field('inquiry');
+  const message = field('message', true);
 
   if (!name || !email || !inquiry || !message) {
     return NextResponse.json(
