@@ -1,13 +1,64 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import { Menu, X } from 'lucide-react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 import Image from 'next/image';
 import { NAV } from '../lib/nav';
 
 /** メニュー項目が時間差で入ってくるときの開始時刻 */
 function menuDelay(seconds: number) {
   return { '--menu-delay': `${Number(seconds.toFixed(2))}s` } as CSSProperties;
+}
+
+/**
+ * メニューの開閉ボタンのアイコン（線で描く 20px の SVG）。
+ * 以前使っていた lucide-react の Menu / X と同じ SVG を出す（class 名も同じ）。
+ * アイコン 2 つのためにパッケージを読み込まないよう、ここに直接書いている。
+ */
+function LineIcon({ name, children }: { name: string; children: ReactNode }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={20}
+      height={20}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`lucide lucide-${name}`}
+    >
+      {children}
+    </svg>
+  );
+}
+
+/** 三本線（メニューを開く） */
+function MenuIcon() {
+  return (
+    <LineIcon name="menu">
+      <line x1="4" x2="20" y1="12" y2="12" />
+      <line x1="4" x2="20" y1="6" y2="6" />
+      <line x1="4" x2="20" y1="18" y2="18" />
+    </LineIcon>
+  );
+}
+
+/** ×（メニューを閉じる） */
+function CloseIcon() {
+  return (
+    <LineIcon name="x">
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </LineIcon>
+  );
 }
 
 export default function Header() {
@@ -108,7 +159,7 @@ export default function Header() {
             aria-label="メニューを開く"
             aria-expanded={open}
           >
-            <Menu size={20} />
+            <MenuIcon />
           </button>
         </div>
       </header>
@@ -127,7 +178,7 @@ export default function Header() {
                 className="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center"
                 aria-label="メニューを閉じる"
               >
-                <X size={20} />
+                <CloseIcon />
               </button>
             </div>
 
