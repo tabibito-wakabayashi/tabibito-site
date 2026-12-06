@@ -15,8 +15,9 @@ export default function Home() {
     <main className="relative overflow-hidden supports-[overflow:clip]:overflow-clip">
       <Header />
       <Hero />
-      {/* ここから下は白い背景で、画面に固定したヒーローの動画を下から覆っていく */}
-      <div className="relative z-[1] bg-white">
+      {/* ここから下は白い背景で、画面に固定したヒーローの動画を下から覆っていく。
+          .hero-cover: ヒーローとの境目に動画が透けた線が出ないよう、白を少し上へ重ねる（globals.css） */}
+      <div className="hero-cover relative z-[1] bg-white">
         {/* ABOUT〜WORKS は 1 枚の背景（青・オレンジのぼかし）を共有する */}
         <div className="relative">
           <SectionWash />

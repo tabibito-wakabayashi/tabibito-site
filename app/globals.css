@@ -532,6 +532,21 @@ html.js [data-reveal].is-inview.is-done {
   }
 }
 
+/* ヒーローの下に続くページ（app/page.tsx の .hero-cover。白い背景で、固定した動画を下から覆っていく）。
+   ヒーローとこの白い背景は別々の層として描かれるため、iPhone の Safari などではスクロール中に
+   境目が 1 ピクセルほど空き、すき間から後ろの動画が細い線のように見えることがある。
+   白い背景を上へ 2px 伸ばしてヒーローの下端（.hero-fade で白くしてある）に重ね、すき間を作らない。 */
+.hero-cover::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 2px;
+  background-color: #fff;
+  pointer-events: none;
+}
+
 /* PC: 左下の「SCROLL」。線の中を短い線が上から下へ流れる */
 .hero-scroll-cue {
   position: absolute;
