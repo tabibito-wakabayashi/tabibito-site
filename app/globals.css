@@ -421,6 +421,8 @@ html.js [data-reveal].is-inview.is-done {
 /* --- ヒーローの動画（app/components/HeroVideo.tsx） --------------------------
    動画は画面に固定し、見出しと次のセクション（白い背景。app/page.tsx）がその上を流れていく。
    高さはアドレスバーが隠れたときの高さ（lvh）に合わせ、スクロール中に伸び縮みさせない。
+   Instagram などのアプリ内ブラウザでは、バーが縮むと lvh も変わってしまうため、
+   HeroVideo が最初に測った高さ（--hero-lvh / --hero-svh。px）に固定する。
    最初は静止画（動画の最初の場面）を見せ、再生が始まったら動画をふわっと重ねる。 */
 .hero-media {
   position: fixed;
@@ -428,10 +430,21 @@ html.js [data-reveal].is-inview.is-done {
   right: 0;
   top: 0;
   height: 100vh;
-  height: 100lvh;
   z-index: 0;
   pointer-events: none;
   background-color: #fff;
+}
+/* 見出しを置く枠（.hero-scroll）は、バーが出ているときの画面の高さ（svh）。動画と同じく固定する */
+.hero-scroll {
+  min-height: 100vh;
+}
+@supports (height: 100lvh) {
+  .hero-media {
+    height: var(--hero-lvh, 100lvh);
+  }
+  .hero-scroll {
+    min-height: var(--hero-svh, 100svh);
+  }
 }
 /* 画面から外れている間は描かない（HeroVideo が付け外しする） */
 .hero-media[data-offscreen] {

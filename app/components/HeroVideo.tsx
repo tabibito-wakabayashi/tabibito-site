@@ -10,6 +10,46 @@ import HeroParallaxFallback from './HeroParallaxFallback';
 const PORTRAIT = '(max-aspect-ratio: 2/3)';
 
 /**
+ * ヒーローの高さを、最初に測った画面の高さ（px）に固定する（globals.css の --hero-svh / --hero-lvh）。
+ *
+ * Instagram などのアプリ内ブラウザでは、スクロールで上のバーが縮むと画面そのものが伸び、
+ * 画面の高さの単位（vh・svh・lvh）もすべて一緒に変わる。動画の枠の高さを画面の高さで決めていると、
+ * バーが縮む間に枠が少しずつ伸び、動画が少し拡大されてカクつく（下のページも押し下げられる）。
+ * そこで高さは最初に測った値のまま変えず、横幅が変わったとき（画面の回転など）だけ測り直す。
+ * Safari などは svh・lvh がもともと変わらないので、測った値は CSS の 100svh・100lvh と同じになる。
+ * マウスで操作する PC にはバーの伸び縮みがないので、ウィンドウの大きさが変わるたびに測り直す。
+ */
+function lockHeroHeight(root: HTMLElement) {
+  const html = document.documentElement;
+  const mouse = window.matchMedia('(pointer: fine)');
+  let width = -1;
+
+  const measure = () => {
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;top:0;left:0;width:1px;visibility:hidden;pointer-events:none';
+    root.appendChild(probe);
+    // svh: バーが出ているときの高さ / lvh: バーが隠れたときの高さ（単位に未対応のブラウザは今の高さ）
+    const read = (height: string) => {
+      probe.style.height = height;
+      return probe.style.height ? probe.getBoundingClientRect().height : window.innerHeight;
+    };
+    root.style.setProperty('--hero-svh', `${read('100svh')}px`);
+    root.style.setProperty('--hero-lvh', `${read('100lvh')}px`);
+    probe.remove();
+  };
+
+  const onResize = () => {
+    // 横幅が同じなら、バーの伸び縮みによる高さだけの変化なので測り直さない
+    if (html.clientWidth === width && !mouse.matches) return;
+    width = html.clientWidth;
+    measure();
+  };
+  onResize();
+  window.addEventListener('resize', onResize);
+  return () => window.removeEventListener('resize', onResize);
+}
+
+/**
  * トップのヒーロー（動画素材「HP動画_1」）。見た目は globals.css の「ヒーローの動画」。
  *
  * - 動画は画面に固定し、見出しと次のセクション（白い背景）がその上を流れていく。
@@ -20,8 +60,10 @@ const PORTRAIT = '(max-aspect-ratio: 2/3)';
  *   （iPhone の省電力モードなど）は、動画の最初の場面の静止画を見せる。
  * - 画面から外れたら止めて描画もやめる。「視差効果を減らす」設定では再生しない（静止画のまま）。
  * - 一時停止／再生ボタンは置かない。
+ * - 高さは最初に測った画面の高さに固定し、スクロール中に伸び縮みさせない（lockHeroHeight）。
  */
 export default function HeroVideo({ children }: { children: ReactNode }) {
+  const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
@@ -30,6 +72,12 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
   const pausedRef = useRef(false);
   const startedRef = useRef(false);
   const inViewRef = useRef(true);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    return lockHeroHeight(root);
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -105,7 +153,7 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div className="hero-root">
+    <div ref={rootRef} className="hero-root">
       {/* 画面に固定した動画。.intro-visual: 開幕でふわっと現れる（globals.css） */}
       <div ref={mediaRef} className="hero-media intro-visual" aria-hidden="true">
         <div className="hero-frame">
@@ -137,7 +185,7 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
       <section
         id="top"
         ref={sectionRef}
-        className="hero-scroll relative z-[1] min-h-screen min-h-[100svh] flex flex-col justify-end lg:justify-center pt-24 pb-14 lg:pb-16 overflow-hidden"
+        className="hero-scroll relative z-[1] flex flex-col justify-end lg:justify-center pt-24 pb-14 lg:pb-16 overflow-hidden"
       >
         <div aria-hidden="true" className="hero-fade" />
 
