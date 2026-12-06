@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { reveal } from '../lib/reveal';
+import SectionLabel from './SectionLabel';
 
 type Work = {
   industry: string;
@@ -70,11 +71,7 @@ export default function Works() {
           {...reveal({ margin: '-100px' })}
           className="mb-20"
         >
-          <div className="section-label">
-            <span className="w-8 h-[2px] bg-brand-sky" />
-            WORKS
-            <span className="w-8 h-[2px] bg-brand-sky" />
-          </div>
+          <SectionLabel>WORKS</SectionLabel>
           <h2 className="section-title mt-4">
             クライアントと歩んだ、
             <span className="bg-gradient-to-r from-brand-sky to-brand-sunset bg-clip-text text-transparent">

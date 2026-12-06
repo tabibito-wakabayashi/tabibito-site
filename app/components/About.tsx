@@ -1,5 +1,7 @@
+import type { ReactNode } from 'react';
 import Image from 'next/image';
 import { reveal } from '../lib/reveal';
+import SectionLabel from './SectionLabel';
 
 const VALUES = [
   { label: '素直', en: 'Honest' },
@@ -17,17 +19,13 @@ export default function About() {
           {...reveal({ margin: '-100px' })}
           className="text-center mb-20"
         >
-          <div className="section-label justify-center">
-            <span className="w-8 h-[2px] bg-brand-sky" />
-            ABOUT
-            <span className="w-8 h-[2px] bg-brand-sky" />
-          </div>
+          <SectionLabel center>ABOUT</SectionLabel>
           <h2 className="section-title mt-4 !text-[clamp(1.1rem,4vw,3.5rem)] whitespace-nowrap">
             誰かの人生を変える、<span className="text-brand-sunset">“その一歩”</span>をともに。
           </h2>
         </div>
 
-        {/* Mission */}
+        {/* リード文 */}
         <div
           {...reveal({ delay: 0.2, margin: '-100px' })}
           className="max-w-4xl mx-auto space-y-8 text-lg leading-loose text-brand-ink/85 mb-28 text-center"
@@ -47,122 +45,63 @@ export default function About() {
           </p>
         </div>
 
-        {/* Mission card */}
-        <div
-          {...reveal({ margin: '-100px' })}
-          className="relative rounded-[2rem] overflow-hidden mx-auto w-full md:w-[calc(100%-5rem)] max-w-5xl p-10 md:p-12 lg:p-16 mb-28 min-h-[20rem] bg-gradient-to-br from-brand-sunset via-brand-sunset-dark to-brand-sky-dark text-white"
+        <StatementCard
+          label="MISSION / 使命"
+          title="“もし、あの出会いがなかったら…”と思われる特別な存在であり続ける。"
+          gradient="bg-gradient-to-br from-brand-sunset via-brand-sunset-dark to-brand-sky-dark"
+          reverse
         >
-          <div className="absolute inset-0 bg-noise opacity-30 mix-blend-overlay pointer-events-none" />
-          <div
-            aria-hidden="true"
-            className="absolute -top-20 -right-20 w-72 h-72 opacity-20 lg:motion-safe:animate-spin-40-reverse"
-          >
-            <svg viewBox="0 0 200 200" className="w-full h-full">
-              <circle cx="100" cy="100" r="80" fill="none" stroke="white" strokeWidth="2" />
-              <circle cx="100" cy="100" r="55" fill="none" stroke="white" strokeWidth="1.5" />
-              <circle cx="100" cy="20" r="8" fill="white" />
-            </svg>
-          </div>
+          <p className="mt-8 text-base md:text-lg leading-loose opacity-90 max-w-3xl">
+            成果を出すことは、私たちにとってスタートライン。
+            <br />
+            その先にある「あなたと出会えてよかった」という言葉を、何よりの価値だと考えています。
+          </p>
+        </StatementCard>
 
-          <div className="relative">
-            <span className="font-en text-xs tracking-[0.3em] font-bold opacity-80">
-              MISSION / 使命
-            </span>
-            <div className="mt-4 font-display font-black leading-tight text-xl md:text-[clamp(1rem,1.9vw,1.5rem)]">
-              “もし、あの出会いがなかったら…”と思われる特別な存在であり続ける。
-            </div>
-            <p className="mt-8 text-base md:text-lg leading-loose opacity-90 max-w-3xl">
-              成果を出すことは、私たちにとってスタートライン。
-              <br />
-              その先にある「あなたと出会えてよかった」という言葉を、何よりの価値だと考えています。
-            </p>
-          </div>
-        </div>
-
-        {/* Vision card */}
-        <div
-          {...reveal({ margin: '-100px' })}
-          className="relative rounded-[2rem] overflow-hidden mx-auto w-full md:w-[calc(100%-5rem)] max-w-5xl p-10 md:p-12 lg:p-16 mb-28 min-h-[20rem] bg-gradient-to-br from-brand-sky via-brand-sky-dark to-brand-sunset text-white"
+        <StatementCard
+          label="VISION / 目指す世界"
+          title="“らしさ”が輝く世界を。"
+          gradient="bg-gradient-to-br from-brand-sky via-brand-sky-dark to-brand-sunset"
         >
-          <div className="absolute inset-0 bg-noise opacity-30 mix-blend-overlay pointer-events-none" />
-          <div
-            aria-hidden="true"
-            className="absolute -top-20 -right-20 w-72 h-72 opacity-20 lg:motion-safe:animate-spin-40"
-          >
-            <svg viewBox="0 0 200 200" className="w-full h-full">
-              <circle cx="100" cy="100" r="80" fill="none" stroke="white" strokeWidth="2" />
-              <circle cx="100" cy="100" r="55" fill="none" stroke="white" strokeWidth="1.5" />
-              <circle cx="100" cy="20" r="8" fill="white" />
-            </svg>
-          </div>
+          <p className="mt-8 text-base md:text-lg leading-loose opacity-90 max-w-3xl">
+            誰もが、自分だけの“らしさ”を持っている。
+            <br />
+            それを信じて表現できる世界は、今よりもっと豊かで、やさしい。
+            <br />
+            私たちはSNSの力で、一人ひとりの“らしさ”が自然に届く世界をつくります。
+          </p>
+        </StatementCard>
 
-          <div className="relative">
-            <span className="font-en text-xs tracking-[0.3em] font-bold opacity-80">
-              VISION / 目指す世界
-            </span>
-            <div className="mt-4 font-display font-black leading-tight text-xl md:text-[clamp(1rem,1.9vw,1.5rem)]">
-              “らしさ”が輝く世界を。
-            </div>
-            <p className="mt-8 text-base md:text-lg leading-loose opacity-90 max-w-3xl">
-              誰もが、自分だけの“らしさ”を持っている。
-              <br />
-              それを信じて表現できる世界は、今よりもっと豊かで、やさしい。
-              <br />
-              私たちはSNSの力で、一人ひとりの“らしさ”が自然に届く世界をつくります。
-            </p>
-          </div>
-        </div>
-
-        {/* Value card */}
-        <div
-          {...reveal({ margin: '-100px' })}
-          className="relative rounded-[2rem] overflow-hidden mx-auto w-full md:w-[calc(100%-5rem)] max-w-5xl p-10 md:p-12 lg:p-16 mb-28 min-h-[20rem] bg-gradient-to-bl from-brand-sunset via-brand-sunset-dark to-brand-sky text-white"
+        <StatementCard
+          label="VALUE / 行動指針"
+          title="応援される人になるために、自ら応援する人になる。"
+          gradient="bg-gradient-to-bl from-brand-sunset via-brand-sunset-dark to-brand-sky"
+          reverse
         >
-          <div className="absolute inset-0 bg-noise opacity-30 mix-blend-overlay pointer-events-none" />
-          <div
-            aria-hidden="true"
-            className="absolute -top-20 -right-20 w-72 h-72 opacity-20 lg:motion-safe:animate-spin-40-reverse"
-          >
-            <svg viewBox="0 0 200 200" className="w-full h-full">
-              <circle cx="100" cy="100" r="80" fill="none" stroke="white" strokeWidth="2" />
-              <circle cx="100" cy="100" r="55" fill="none" stroke="white" strokeWidth="1.5" />
-              <circle cx="100" cy="20" r="8" fill="white" />
-            </svg>
-          </div>
-
-          <div className="relative">
-            <span className="font-en text-xs tracking-[0.3em] font-bold opacity-80">
-              VALUE / 行動指針
-            </span>
-            <div className="mt-4 font-display font-black leading-tight text-xl md:text-[clamp(1rem,1.9vw,1.5rem)]">
-              応援される人になるために、自ら応援する人になる。
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mt-10">
-              {VALUES.map((v, i) => (
-                <div
-                  key={v.label}
-                  {...reveal({ y: 30, duration: 0.5, delay: i * 0.08 })}
-                  className={`group bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 md:p-6 hover:bg-white hover:text-brand-ink hover:[translate:0_-8px] card-hover cursor-default ${
-                    i === VALUES.length - 1
-                      ? 'col-span-2 justify-self-center w-[calc(50%-0.5rem)] md:col-span-1 md:justify-self-stretch md:w-auto'
-                      : ''
-                  }`}
-                >
-                  <div className="font-en text-[10px] tracking-widest opacity-70 md:min-h-[2lh] xl:min-h-0">
-                    {String(i + 1).padStart(2, '0')} / {v.en}
-                  </div>
-                  <div className="font-display font-black text-2xl md:text-3xl mt-2">
-                    {v.label}
-                  </div>
-                  <div className="w-6 h-[2px] bg-white mt-4 group-hover:w-full transition-all duration-500" />
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mt-10">
+            {VALUES.map((v, i) => (
+              <div
+                key={v.label}
+                {...reveal({ y: 30, duration: 0.5, delay: i * 0.08 })}
+                className={`group bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 md:p-6 hover:bg-white hover:text-brand-ink hover:[translate:0_-8px] card-hover cursor-default ${
+                  i === VALUES.length - 1
+                    ? 'col-span-2 justify-self-center w-[calc(50%-0.5rem)] md:col-span-1 md:justify-self-stretch md:w-auto'
+                    : ''
+                }`}
+              >
+                <div className="font-en text-[10px] tracking-widest opacity-70 md:min-h-[2lh] xl:min-h-0">
+                  {String(i + 1).padStart(2, '0')} / {v.en}
                 </div>
-              ))}
-            </div>
+                <div className="font-display font-black text-2xl md:text-3xl mt-2">
+                  {v.label}
+                </div>
+                <div className="w-6 h-[2px] bg-white mt-4 group-hover:w-full transition-all duration-500" />
+              </div>
+            ))}
           </div>
-        </div>
+        </StatementCard>
 
-        {/* CEO Message */}
+        {/* 代表メッセージ */}
         <div
           {...reveal({ margin: '-100px' })}
           className="grid lg:grid-cols-12 gap-10 items-center bg-brand-cream rounded-[2rem] p-8 md:p-14"
@@ -215,5 +154,55 @@ export default function About() {
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * MISSION / VISION / VALUE のカード。グラデーションの背景に、ざらつき（.bg-noise）と
+ * 右上の輪を重ねる（輪はどの画面幅でも出す。回るのは PC だけで、「視差効果を減らす」設定では回さない）。
+ */
+function StatementCard({
+  label,
+  title,
+  gradient,
+  reverse = false,
+  children,
+}: {
+  /** 左上の小さな英字ラベル（例: 'MISSION / 使命'） */
+  label: string;
+  title: string;
+  /** 背景のグラデーション（Tailwind のクラスをそのまま書く） */
+  gradient: string;
+  /** 右上の輪を左回りにする */
+  reverse?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      {...reveal({ margin: '-100px' })}
+      className={`relative rounded-[2rem] overflow-hidden mx-auto w-full md:w-[calc(100%-5rem)] max-w-5xl p-10 md:p-12 lg:p-16 mb-28 min-h-[20rem] ${gradient} text-white`}
+    >
+      <div className="absolute inset-0 bg-noise opacity-30 mix-blend-overlay pointer-events-none" />
+      <div
+        aria-hidden="true"
+        className={`absolute -top-20 -right-20 w-72 h-72 opacity-20 ${
+          reverse ? 'lg:motion-safe:animate-spin-40-reverse' : 'lg:motion-safe:animate-spin-40'
+        }`}
+      >
+        <svg viewBox="0 0 200 200" className="w-full h-full">
+          <circle cx="100" cy="100" r="80" fill="none" stroke="white" strokeWidth="2" />
+          <circle cx="100" cy="100" r="55" fill="none" stroke="white" strokeWidth="1.5" />
+          <circle cx="100" cy="20" r="8" fill="white" />
+        </svg>
+      </div>
+
+      <div className="relative">
+        <span className="font-en text-xs tracking-[0.3em] font-bold opacity-80">{label}</span>
+        <div className="mt-4 font-display font-black leading-tight text-xl md:text-[clamp(1rem,1.9vw,1.5rem)]">
+          {title}
+        </div>
+        {children}
+      </div>
+    </div>
   );
 }

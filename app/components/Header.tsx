@@ -3,13 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { Menu, X } from 'lucide-react';
 import Image from 'next/image';
-
-const NAV = [
-  { label: 'ABOUT', jp: '私たちについて', href: '/#about' },
-  { label: 'SERVICE', jp: '事業', href: '/#service' },
-  { label: 'WORKS', jp: '実績', href: '/#works' },
-  { label: 'COMPANY', jp: '会社概要', href: '/#company' },
-];
+import { NAV } from '../lib/nav';
 
 /** メニュー項目が時間差で入ってくるときの開始時刻 */
 function menuDelay(seconds: number) {

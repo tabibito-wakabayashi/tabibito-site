@@ -1,4 +1,5 @@
 import { reveal } from '../lib/reveal';
+import SectionLabel from './SectionLabel';
 
 const REASONS = [
   {
@@ -40,11 +41,7 @@ export default function Why() {
           {...reveal({ margin: '-100px' })}
           className="text-center mb-20"
         >
-          <div className="section-label justify-center">
-            <span className="w-8 h-[2px] bg-brand-sky" />
-            WHY TABIBITO
-            <span className="w-8 h-[2px] bg-brand-sky" />
-          </div>
+          <SectionLabel center>WHY TABIBITO</SectionLabel>
           <h2 className="section-title mt-4">
             なぜ、<span className="text-brand-sunset">私たち</span>なのか。
           </h2>

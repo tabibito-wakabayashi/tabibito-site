@@ -7,9 +7,10 @@
  * 静止したグラデーションなので、スクロール中の再計算は発生しない。
  */
 
-const SKY = 'w-[280px] h-[280px] lg:w-[520px] lg:h-[520px]';
-const SUNSET = 'w-[320px] h-[320px] lg:w-[620px] lg:h-[620px]';
-const SKY_LIGHT = 'w-[260px] h-[260px] lg:w-[480px] lg:h-[480px]';
+/* ぼかしの円の大きさ（スマホ / PC）。名前は主に使う色 */
+const SKY_SIZE = 'w-[280px] h-[280px] lg:w-[520px] lg:h-[520px]';
+const SUNSET_SIZE = 'w-[320px] h-[320px] lg:w-[620px] lg:h-[620px]';
+const SKY_LIGHT_SIZE = 'w-[260px] h-[260px] lg:w-[480px] lg:h-[480px]';
 const LEFT = '-left-32 lg:-left-40';
 const RIGHT = '-right-32 lg:-right-40';
 
@@ -21,21 +22,21 @@ const BLOBS: { className: string; tone: string; top?: string }[] = [
     tone: 'blob-hero-sky-light',
   },
   // PC: 境目の右上にかかるオレンジ。スマホは境目から離して置く
-  { className: `top-40 lg:-top-72 ${RIGHT} ${SUNSET}`, tone: 'blob-hero-sunset' },
-  { className: `${LEFT} ${SKY}`, tone: 'blob-hero-sky', top: '9%' },
-  { className: `${RIGHT} ${SUNSET}`, tone: 'blob-hero-sunset', top: '17%' },
-  { className: `left-1/4 ${SKY_LIGHT}`, tone: 'blob-hero-sky-light', top: '25%' },
-  { className: `${LEFT} ${SKY}`, tone: 'blob-hero-sky', top: '33%' },
-  { className: `${RIGHT} ${SUNSET}`, tone: 'blob-hero-sunset', top: '41%' },
-  { className: `${LEFT} ${SKY}`, tone: 'blob-hero-sky', top: '50%' },
-  { className: `${RIGHT} ${SUNSET}`, tone: 'blob-hero-sunset', top: '58%' },
-  { className: `left-1/3 ${SKY_LIGHT}`, tone: 'blob-hero-sky-light', top: '66%' },
-  { className: `${LEFT} ${SKY}`, tone: 'blob-hero-sky', top: '74%' },
+  { className: `top-40 lg:-top-72 ${RIGHT} ${SUNSET_SIZE}`, tone: 'blob-hero-sunset' },
+  { className: `${LEFT} ${SKY_SIZE}`, tone: 'blob-hero-sky', top: '9%' },
+  { className: `${RIGHT} ${SUNSET_SIZE}`, tone: 'blob-hero-sunset', top: '17%' },
+  { className: `left-1/4 ${SKY_LIGHT_SIZE}`, tone: 'blob-hero-sky-light', top: '25%' },
+  { className: `${LEFT} ${SKY_SIZE}`, tone: 'blob-hero-sky', top: '33%' },
+  { className: `${RIGHT} ${SUNSET_SIZE}`, tone: 'blob-hero-sunset', top: '41%' },
+  { className: `${LEFT} ${SKY_SIZE}`, tone: 'blob-hero-sky', top: '50%' },
+  { className: `${RIGHT} ${SUNSET_SIZE}`, tone: 'blob-hero-sunset', top: '58%' },
+  { className: `left-1/3 ${SKY_LIGHT_SIZE}`, tone: 'blob-hero-sky-light', top: '66%' },
+  { className: `${LEFT} ${SKY_SIZE}`, tone: 'blob-hero-sky', top: '74%' },
   // 最後は下端（COMPANY との境目）にかからない位置で消えるようにする
-  { className: `${RIGHT} ${SUNSET}`, tone: 'blob-hero-sunset', top: '82%' },
+  { className: `${RIGHT} ${SUNSET_SIZE}`, tone: 'blob-hero-sunset', top: '82%' },
   // WORKS 左下（CASE 03 の横）のくすんだ青。右のオレンジと釣り合わせる。
   // 画面幅で高さが変わっても同じ所に来るよう下端から置き、境目の手前で消える距離をとる
-  { className: `bottom-40 ${LEFT} ${SKY}`, tone: 'blob-dusty-blue' },
+  { className: `bottom-40 ${LEFT} ${SKY_SIZE}`, tone: 'blob-dusty-blue' },
 ];
 
 export default function SectionWash() {

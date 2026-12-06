@@ -1,4 +1,5 @@
 import { reveal } from '../lib/reveal';
+import SectionLabel from './SectionLabel';
 
 const INFO = [
   { label: '会社', value: '株式会社たびびと' },
@@ -26,11 +27,7 @@ export default function Company() {
             className="lg:col-span-4"
           >
             <div className="sticky top-28">
-              <div className="section-label">
-                <span className="w-8 h-[2px] bg-brand-sky" />
-                COMPANY
-                <span className="w-8 h-[2px] bg-brand-sky" />
-              </div>
+              <SectionLabel>COMPANY</SectionLabel>
               <h2 className="section-title mt-4">
                 会社概要
               </h2>

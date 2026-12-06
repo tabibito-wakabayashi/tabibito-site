@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import CopyrightYear from './CopyrightYear';
+import { NAV } from '../lib/nav';
 
 export default function Footer() {
   return (
@@ -26,13 +27,7 @@ export default function Footer() {
 
           <div className="md:col-span-7 md:flex md:items-center md:justify-end">
             <ul className="flex flex-wrap gap-x-8 gap-y-2 text-base md:text-lg font-bold tracking-wider">
-              {[
-                ['/#about', 'ABOUT'],
-                ['/#service', 'SERVICE'],
-                ['/#works', 'WORKS'],
-                ['/#company', 'COMPANY'],
-                ['/#contact', 'CONTACT'],
-              ].map(([href, label]) => (
+              {[...NAV, { label: 'CONTACT', href: '/#contact' }].map(({ href, label }) => (
                 <li key={href}>
                   <a
                     href={href}
