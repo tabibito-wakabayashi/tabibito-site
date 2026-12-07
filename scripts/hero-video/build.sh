@@ -1,30 +1,40 @@
 #!/bin/zsh
-# トップの動画（public/videos/hero-pc.mp4 / hero-sp.mp4 と、最初の場面の静止画 2 枚）を、元動画から作り直す。
-# 作り方と理由は README.md。
+# トップの動画（public/videos/hero-pc.mp4 / hero-sp.mp4 と、最初の場面の静止画 2 枚）を、
+# 動画素材「トップページ①」「トップページ②」「トップページ③」から作り直す。作り方と理由は README.md。
 #
-# usage: scripts/hero-video/build.sh <元動画.mp4> [出力先フォルダ（省略すると public/videos）]
+# usage: scripts/hero-video/build.sh [動画素材のフォルダ（省略すると HP/動画素材）] [出力先フォルダ（省略すると public/videos）]
 set -euo pipefail
 
 HERE=${0:A:h}
-SRC=${1:?元動画（例: ../動画素材/HP動画_1.mp4）のパスを指定してください}
+SRC=${1:-$HERE/../../../動画素材}
 OUT=${2:-$HERE/../../public/videos}
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 
-# Objective-C の道具をコンパイル（Xcode は不要。Command Line Tools の clang で足りる）
-FW=(-framework Foundation -framework AVFoundation -framework CoreImage -framework CoreMedia -framework CoreVideo
-    -framework ImageIO -framework UniformTypeIdentifiers -framework VideoToolbox -framework CoreGraphics)
-for tool in decode540 sr540 make_hero; do
-  clang -fobjc-arc -O2 -Wno-deprecated-declarations $FW "$HERE/$tool.m" -o "$WORK/$tool"
+C1="$SRC/トップページ①.mov"
+C2="$SRC/トップページ②.mov"
+C3="$SRC/トップページ③.mov"
+for clip in "$C1" "$C2" "$C3"; do
+  [[ -f $clip ]] || { echo "動画素材が見つかりません: $clip" >&2; exit 1; }
 done
 
-# 1. 重複コマを除き、960x540 に縮める（元動画は 24 fps を 30 fps に水増ししてあり、細かさも 960x540 相当しかない）
-"$WORK/decode540" "$SRC" "$WORK/f540"
-# 2. 空・シャツの圧縮ブロックをならす（顔・髪・木はそのまま）
-python3 "$HERE/deblock.py" "$WORK/f540" "$WORK/f540db" 2.5
-# 3. 超解像で 4 倍（3840x2160）にする。24 fps の中間ファイル
-"$WORK/sr540" "$WORK/f540db" "$WORK/sr4k.mov" 24
-# 4. サイト用に書き出す（最初の 15 コマ = 0.625 秒を最後に重ねてループの継ぎ目を消す）
-#    PC: 全体を 2560x1440 / スマホ: 人物の周り（4K 上で x=1700 から幅 1440 の縦長）を 1080x1620
-"$WORK/make_hero" "$WORK/sr4k.mov" "$OUT/hero-pc.mp4" "$OUT/hero-pc-poster.jpg" 2560 1440 0 0 3840 2160 15 8000000 h264 0.75
-"$WORK/make_hero" "$WORK/sr4k.mov" "$OUT/hero-sp.mp4" "$OUT/hero-sp-poster.jpg" 1080 1620 1700 0 1440 2160 15 4000000 h264 0.75
+# Objective-C の道具をコンパイル（Xcode は不要。Command Line Tools の clang で足りる）
+FW=(-framework Foundation -framework AVFoundation -framework CoreImage -framework CoreMedia -framework CoreVideo
+    -framework ImageIO -framework UniformTypeIdentifiers -framework CoreGraphics)
+clang -fobjc-arc -O2 -Wno-deprecated-declarations $FW "$HERE/make_reel.m" -o "$WORK/make_reel"
+
+# 30 fps。1 本 90 コマ（3 秒）ずつ順に流し、次へは 15 コマ（0.5 秒）重ねて切り替える。q は画質（0〜1）。
+# 各素材の後ろの数字: 使い始め（秒）、切り抜き（元動画の上での x・y・幅・高さ。左上が 0）。
+
+# PC: ① は全体。② ③ は見出し（左）が顔にかからないよう、少し寄せて人物を右・上へずらす
+#     （② は左上を基準に 1.2 倍、③ は左下を基準に約 1.16 倍）
+"$WORK/make_reel" "$OUT/hero-pc.mp4" "$OUT/hero-pc-poster.jpg" 2560 1440 30 90 15 q0.67 0.75 \
+  "$C1" 0 0 0 3840 2160 \
+  "$C2" 0 0 0 3200 1800 \
+  "$C3" 0 0 300 3307 1860
+
+# スマホ: 人物の周りを縦長（幅 1440 × 高さ 2160）に切り抜く
+"$WORK/make_reel" "$OUT/hero-sp.mp4" "$OUT/hero-sp-poster.jpg" 1080 1620 30 90 15 q0.7 0.75 \
+  "$C1" 0 1600 0 1440 2160 \
+  "$C2" 0 1450 0 1440 2160 \
+  "$C3" 0 1450 0 1440 2160
