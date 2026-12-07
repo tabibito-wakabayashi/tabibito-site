@@ -8,6 +8,8 @@
 // usage: make_reel <out.mp4> <poster.jpg> <outW> <outH> <fps> <slot> <fade> <bitrate|qQuality> <jpegQuality>
 //                  <clip> <start> <cropX> <cropY> <cropW> <cropH>  [<clip> <start> <cropX> ... をくり返す]
 //   切り抜き（crop）は元動画の上での左上原点の座標。出力の縦横比に合わせておく。
+//   引いて広く映したいときは、切り抜きを元動画の下端より下まで取ってよい（左右と上ははみ出さないこと）。
+//   元動画が足りない下の部分は白にし、その手前（出力の高さの kFadeToWhite 分）から白へなめらかにぼかす。
 #import <Foundation/Foundation.h>
 #import <AVFoundation/AVFoundation.h>
 #import <CoreImage/CoreImage.h>
@@ -16,6 +18,8 @@
 
 static CIContext *ctx;
 static int W, H;
+/// 切り抜きが元動画の下端より下まであるとき、白へぼかす長さ（出力の高さに対する割合）
+static const double kFadeToWhite = 0.14;
 
 static void tag709(CVPixelBufferRef pb) {
     CVBufferSetAttachment(pb, kCVImageBufferColorPrimariesKey, kCVImageBufferColorPrimaries_ITU_R_709_2, kCVAttachmentMode_ShouldPropagate);
@@ -53,7 +57,11 @@ static void tag709(CVPixelBufferRef pb) {
         fprintf(stderr, "%s: %.2f 秒から %.2f 秒分が要りますが、動画は %.2f 秒しかありません\n", _name.UTF8String, start, need, dur);
         exit(1);
     }
-    double srcH = track.naturalSize.height;
+    double srcW = track.naturalSize.width, srcH = track.naturalSize.height;
+    if (crop.origin.x < 0 || crop.origin.y < 0 || CGRectGetMaxX(crop) > srcW || crop.origin.y >= srcH) {
+        fprintf(stderr, "%s: 切り抜きが元動画の左右・上からはみ出しています（下へはみ出すのはよい）\n", _name.UTF8String);
+        exit(1);
+    }
     _crop = CGRectMake(crop.origin.x, srcH - crop.origin.y - crop.size.height, crop.size.width, crop.size.height);
     _start = start; _fps = fps;
     _preparedPTS = NAN;
@@ -110,6 +118,17 @@ static double pts(CMSampleBufferRef sb) { return CMTimeGetSeconds(CMSampleBuffer
     [lz setValue:@(H / _crop.size.height) forKey:kCIInputScaleKey];
     [lz setValue:@((W / _crop.size.width) / (H / _crop.size.height)) forKey:kCIInputAspectRatioKey];
     CIImage *scaled = [lz.outputImage imageByCroppingToRect:CGRectMake(0, 0, W, H)];
+    // 切り抜きが元動画の下端より下まであるとき（引いて映す）: 足りない下の部分（端の色を引き伸ばしてある）は白にし、
+    // その手前から白へなめらかにぼかす。_crop は左下原点なので、下にはみ出した分だけ origin.y が負になる
+    if (_crop.origin.y < 0) {
+        double edge = -_crop.origin.y * (H / _crop.size.height);   // 出力の上で、元動画の下端が来る高さ（下から）
+        CIFilter *g = [CIFilter filterWithName:@"CISmoothLinearGradient"];
+        [g setValue:[CIVector vectorWithX:0 Y:edge] forKey:@"inputPoint0"];
+        [g setValue:[CIVector vectorWithX:0 Y:edge + H * kFadeToWhite] forKey:@"inputPoint1"];
+        [g setValue:[CIColor colorWithRed:1 green:1 blue:1 alpha:1] forKey:@"inputColor0"];
+        [g setValue:[CIColor colorWithRed:1 green:1 blue:1 alpha:0] forKey:@"inputColor1"];
+        scaled = [[g.outputImage imageByCroppingToRect:CGRectMake(0, 0, W, H)] imageByCompositingOverImage:scaled];
+    }
     CVPixelBufferRef own = NULL;
     CVPixelBufferCreate(NULL, W, H, kCVPixelFormatType_64RGBAHalf, (__bridge CFDictionaryRef)@{(id)kCVPixelBufferIOSurfacePropertiesKey: @{}}, &own);
     [ctx render:scaled toCVPixelBuffer:own bounds:CGRectMake(0, 0, W, H) colorSpace:nil];
