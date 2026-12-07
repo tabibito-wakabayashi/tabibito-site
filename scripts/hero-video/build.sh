@@ -34,7 +34,8 @@ clang -fobjc-arc -O2 -Wno-deprecated-declarations $FW "$HERE/make_reel.m" -o "$W
   "$C3" 0 0 300 3307 1860
 
 # スマホ: 人物の周りを縦長（幅 1440 × 高さ 2160）に切り抜く
+#         （③ は 3 人のうち左の女性が真ん中に来るように。ハイタッチの手も入る）
 "$WORK/make_reel" "$OUT/hero-sp.mp4" "$OUT/hero-sp-poster.jpg" 1080 1620 30 90 15 q0.7 0.75 \
   "$C1" 0 1600 0 1440 2160 \
   "$C2" 0 1450 0 1440 2160 \
-  "$C3" 0 1450 0 1440 2160
+  "$C3" 0 250 0 1440 2160
