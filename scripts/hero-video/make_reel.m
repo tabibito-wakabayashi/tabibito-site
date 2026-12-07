@@ -10,6 +10,8 @@
 //   切り抜き（crop）は元動画の上での左上原点の座標。出力の縦横比に合わせておく。
 //   引いて広く映したいときは、切り抜きを元動画の下端より下まで取ってよい（左右と上ははみ出さないこと）。
 //   元動画が足りない下の部分は白にし、その手前（出力の高さの kFadeToWhite 分）から白へなめらかにぼかす。
+// 環境変数 STILLS（例: STILLS=120,180）を付けると、出力のその番号のコマも静止画にする。名前は静止画の名前に
+//   -2・-3 … を付けたもの（poster.jpg なら poster-2.jpg・poster-3.jpg）。1 コマ目の静止画（poster.jpg）は常に作る。
 #import <Foundation/Foundation.h>
 #import <AVFoundation/AVFoundation.h>
 #import <CoreImage/CoreImage.h>
@@ -20,6 +22,17 @@ static CIContext *ctx;
 static int W, H;
 /// 切り抜きが元動画の下端より下まであるとき、白へぼかす長さ（出力の高さに対する割合）
 static const double kFadeToWhite = 0.14;
+
+/// 1 コマを sRGB の JPEG にする（品質 q は 0〜1）
+static void writeJPEG(CIImage *frame, NSString *path, double q) {
+    CGColorSpaceRef srgb = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
+    CGImageRef cg = [ctx createCGImage:frame fromRect:CGRectMake(0, 0, W, H) format:kCIFormatRGBA8 colorSpace:srgb];
+    CGImageDestinationRef d = CGImageDestinationCreateWithURL((__bridge CFURLRef)[NSURL fileURLWithPath:path],
+                                                              (__bridge CFStringRef)UTTypeJPEG.identifier, 1, NULL);
+    CGImageDestinationAddImage(d, cg, (__bridge CFDictionaryRef)@{(id)kCGImageDestinationLossyCompressionQuality: @(q)});
+    CGImageDestinationFinalize(d);
+    CFRelease(d); CGImageRelease(cg); CGColorSpaceRelease(srgb);
+}
 
 static void tag709(CVPixelBufferRef pb) {
     CVBufferSetAttachment(pb, kCVImageBufferColorPrimariesKey, kCVImageBufferColorPrimaries_ITU_R_709_2, kCVAttachmentMode_ShouldPropagate);
@@ -159,6 +172,17 @@ int main(int argc, char **argv) {
         double rate = atof(byQuality ? argv[8] + 1 : argv[8]);
         double jpegQ = atof(argv[9]);
         if (fade < 0 || fade >= slot) { fprintf(stderr, "fade は 0 以上、slot より小さく\n"); return 1; }
+        // 1 コマ目のほかに静止画にするコマ（環境変数 STILLS。カンマ区切りの番号）
+        NSMutableArray<NSNumber *> *stills = [NSMutableArray array];
+        const char *stillsEnv = getenv("STILLS");
+        if (stillsEnv && *stillsEnv) {
+            for (NSString *s in [@(stillsEnv) componentsSeparatedByString:@","]) {
+                int f = s.intValue;
+                if (f <= 0 || f >= slot * (int)((argc - 10) / 6)) { fprintf(stderr, "STILLS の %s は 1 以上、全体のコマ数より小さく\n", s.UTF8String); return 1; }
+                [stills addObject:@(f)];
+            }
+        }
+        NSString *stillBase = [posterPath stringByDeletingPathExtension], *stillExt = posterPath.pathExtension;
 
         ctx = [CIContext contextWithOptions:@{kCIContextWorkingColorSpace: [NSNull null], kCIContextOutputColorSpace: [NSNull null],
                                               kCIContextWorkingFormat: @(kCIFormatRGBAh)}];
@@ -217,14 +241,12 @@ int main(int argc, char **argv) {
                     CVPixelBufferPoolCreatePixelBuffer(NULL, adaptor.pixelBufferPool, &out);
                     [ctx render:frame toCVPixelBuffer:out bounds:CGRectMake(0, 0, W, H) colorSpace:nil];
                     tag709(out);
-                    if (written == 0) {
-                        CGColorSpaceRef srgb = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
-                        CGImageRef cg = [ctx createCGImage:frame fromRect:CGRectMake(0, 0, W, H) format:kCIFormatRGBA8 colorSpace:srgb];
-                        CGImageDestinationRef d = CGImageDestinationCreateWithURL((__bridge CFURLRef)[NSURL fileURLWithPath:posterPath],
-                                                                                  (__bridge CFStringRef)UTTypeJPEG.identifier, 1, NULL);
-                        CGImageDestinationAddImage(d, cg, (__bridge CFDictionaryRef)@{(id)kCGImageDestinationLossyCompressionQuality: @(jpegQ)});
-                        CGImageDestinationFinalize(d);
-                        CFRelease(d); CGImageRelease(cg); CGColorSpaceRelease(srgb);
+                    if (written == 0) writeJPEG(frame, posterPath, jpegQ);
+                    for (NSUInteger i = 0; i < stills.count; i++) {
+                        if (stills[i].intValue != written) continue;
+                        NSString *path = [NSString stringWithFormat:@"%@-%lu.%@", stillBase, (unsigned long)i + 2, stillExt];
+                        writeJPEG(frame, path, jpegQ);
+                        printf("%s: frame %d\n", path.UTF8String, written);
                     }
                     if (![adaptor appendPixelBuffer:out withPresentationTime:CMTimeMake(written, fps)]) {
                         fprintf(stderr, "write failed: %s\n", writer.error.description.UTF8String);

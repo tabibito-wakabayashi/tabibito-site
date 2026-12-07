@@ -439,6 +439,7 @@ html.js [data-reveal].is-inview.is-done {
   background-color: #d6e8f4;
 }
 .hero-poster,
+.hero-still,
 .hero-video {
   position: absolute;
   inset: 0;
@@ -453,6 +454,51 @@ html.js [data-reveal].is-inview.is-done {
 }
 .hero-video.is-ready {
   opacity: 1;
+}
+/* 自動再生できないとき（省電力モードなど。HeroVideo が出す）: ① の静止画（.hero-poster）の上に ② ③ の静止画を重ね、
+   動画と同じ 9 秒の繰り返しで切り替える（① 0〜3 秒・② 3〜6 秒・③ 6〜9 秒。次の場面へは 0.5 秒かけて重ねる） */
+.hero-still {
+  opacity: 0;
+  animation: 9s ease-in-out infinite;
+}
+.hero-still-2 {
+  animation-name: hero-still-2;
+}
+.hero-still-3 {
+  animation-name: hero-still-3;
+}
+.hero-media[data-offscreen] .hero-still {
+  animation-play-state: paused;
+}
+@keyframes hero-still-2 {
+  0%,
+  27.78% {
+    opacity: 0;
+  }
+  /* 2.5〜3 秒で現れる（5.5 秒からは上に ③ が重なっていく） */
+  33.33%,
+  66.67% {
+    opacity: 1;
+  }
+  /* ③ に隠れたら消しておく（③ から ① へ戻るときに透けて見えないように） */
+  66.68%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes hero-still-3 {
+  0%,
+  61.11% {
+    opacity: 0;
+  }
+  /* 5.5〜6 秒で現れ、8.5〜9 秒で消えて ① に戻る */
+  66.67%,
+  94.44% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 /* 動画の下端を白へぼかし、境目の線を出さない */
 .hero-frame::after {
@@ -655,6 +701,10 @@ html.js [data-reveal].is-inview.is-done {
   .hero-scroll-cue-line::after {
     animation: none;
     transform: none;
+  }
+  /* 自動再生できないときの静止画も切り替えない（① のまま） */
+  .hero-still {
+    animation: none;
   }
 }
 @keyframes fade-in {

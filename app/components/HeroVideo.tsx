@@ -10,6 +10,13 @@ import HeroParallaxFallback from './HeroParallaxFallback';
 const PORTRAIT = '(max-aspect-ratio: 2/3)';
 
 /**
+ * 自動再生できないときに、① の静止画（hero-*-poster.jpg）の上へ重ねて切り替える ② ③ の場面の静止画
+ * （scripts/hero-video/build.sh の STILLS で動画から書き出したもの）。
+ */
+const STILLS = [2, 3];
+const stillSrc = (kind: 'sp' | 'pc', scene: number) => `/videos/hero-${kind}-poster-${scene}.jpg`;
+
+/**
  * ヒーローの高さを、最初に測った画面の高さ（px）に固定する（globals.css の --hero-svh / --hero-lvh）。
  *
  * Instagram などのアプリ内ブラウザでは、スクロールで上のバーが縮むと画面そのものが伸び、
@@ -57,9 +64,10 @@ function lockHeroHeight(root: HTMLElement) {
  *   最後の場面から最初の場面へも同じようにつないであるので、ループの継ぎ目が出ない
  *   （public/videos/。PC 用 2560×1440 と、スマホ用に人物の周りを切り抜いた 1080×1620。30 fps。
  *   作り方は scripts/hero-video/README.md）。
- * - 開幕（<html> の .intro）に合わせて再生を始める。それまでと、自動再生できないとき
- *   （iPhone の省電力モードなど）は、動画の最初の場面の静止画を見せる。
- * - 画面から外れたら止めて描画もやめる。「視差効果を減らす」設定では再生しない（静止画のまま）。
+ * - 開幕（<html> の .intro）に合わせて再生を始める。それまでは、動画の最初の場面（①）の静止画を見せる。
+ * - 自動再生できないとき（iPhone・Mac の省電力モードなど。Safari でも LINE などのアプリ内ブラウザでも起きる）は、
+ *   動画の読み込みをやめ、代わりに ①②③ の静止画を動画と同じ間合い（3 秒ごと、0.5 秒かけて重ねる）で切り替える。
+ * - 画面から外れたら止めて描画もやめる。「視差効果を減らす」設定では再生しない（① の静止画のまま）。
  * - 一時停止／再生ボタンは置かない。
  * - 高さは最初に測った画面の高さに固定し、スクロール中に伸び縮みさせない（lockHeroHeight）。
  */
@@ -69,6 +77,8 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
   const mediaRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const [ready, setReady] = useState(false);
+  // 自動再生できず、② ③ の静止画を読み込み終えたら true（静止画を切り替えて見せる）
+  const [slideshow, setSlideshow] = useState(false);
   // 再生しないと決まったら true（「視差効果を減らす」設定、または自動再生できない環境）
   const pausedRef = useRef(false);
   const startedRef = useRef(false);
@@ -94,12 +104,34 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
       pausedRef.current = true;
     }
 
+    // 自動再生できないときは、動画の読み込みをやめ、② ③ の静止画を ① の上で切り替えて見せる（globals.css の .hero-still）。
+    // 静止画は読み込んで展開し終えてから出す（切り替わりの途中でぱっと現れないように）。読み込めなければ ① のまま
+    let gaveUp = false;
+    const showStills = () => {
+      if (gaveUp) return;
+      gaveUp = true;
+      // src を空にすると <source> より優先されて何も読み込まなくなり、読みかけの動画の通信も止まる
+      video.setAttribute('src', '');
+      const kind = window.matchMedia(PORTRAIT).matches ? 'sp' : 'pc';
+      Promise.all(
+        STILLS.map((scene) => {
+          const image = new Image();
+          image.src = stillSrc(kind, scene);
+          return image.decode();
+        }),
+      ).then(
+        () => setSlideshow(true),
+        () => {},
+      );
+    };
+
     const tryPlay = () => {
       if (!startedRef.current || pausedRef.current || !inViewRef.current) return;
       video.play().catch((error: unknown) => {
-        // 自動再生できない環境では静止画のまま（何度も再生を試さない）
-        if (error instanceof DOMException && error.name === 'NotAllowedError') {
+        // 自動再生を許されない（省電力モードなど）か、再生できる動画がない。何度も再生を試さず、静止画に切り替える
+        if (error instanceof DOMException && (error.name === 'NotAllowedError' || error.name === 'NotSupportedError')) {
           pausedRef.current = true;
+          showStills();
         }
       });
     };
@@ -136,6 +168,8 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
     // 画面の向きが変わったら、合う方の動画を読み直す
     const portrait = window.matchMedia(PORTRAIT);
     const onOrientation = () => {
+      // 再生しないと決まっていれば読み直さない（静止画は <picture> が向きに合わせて切り替える）
+      if (pausedRef.current) return;
       setReady(false);
       video.load();
       tryPlay();
@@ -164,6 +198,15 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="hero-poster" src="/videos/hero-pc-poster.jpg" alt="" fetchPriority="high" />
           </picture>
+          {/* 自動再生できないときに、① の上へ重ねて切り替える ② ③ の静止画 */}
+          {slideshow &&
+            STILLS.map((scene) => (
+              <picture key={scene}>
+                <source media={PORTRAIT} srcSet={stillSrc('sp', scene)} />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className={`hero-still hero-still-${scene}`} src={stillSrc('pc', scene)} alt="" />
+              </picture>
+            ))}
           <video
             ref={videoRef}
             className={`hero-video${ready ? ' is-ready' : ''}`}
