@@ -29,23 +29,12 @@ const INFO: { label: string; value: React.ReactNode }[] = [
   {
     label: '販売URL',
     value: (
-      <>
-        <a
-          href="https://tabibito.site/"
-          className="text-brand-sky-dark hover:text-brand-sunset transition-colors underline underline-offset-4"
-        >
-          https://tabibito.site/
-        </a>
-        <span className="mt-1.5 block text-xs text-brand-ink/60">
-          専用ページ：
-          <a
-            href="https://tabibito.site/threads-program"
-            className="text-brand-sky-dark hover:text-brand-sunset transition-colors underline underline-offset-4"
-          >
-            https://tabibito.site/threads-program
-          </a>
-        </span>
-      </>
+      <a
+        href="https://tabibito.site/"
+        className="text-brand-sky-dark hover:text-brand-sunset transition-colors underline underline-offset-4"
+      >
+        https://tabibito.site/
+      </a>
     ),
   },
   {
@@ -93,17 +82,6 @@ const INFO: { label: string; value: React.ReactNode }[] = [
     ),
   },
   {
-    label: '役務の内容・分量',
-    value: (
-      <ul className="space-y-1 list-disc pl-5">
-        <li>カリキュラム教材（LearningBox）：準備編＋全6章＋番外編</li>
-        <li>個別面談（1on1）：全8回 × 各60分</li>
-        <li>チャット質疑応答：受講期間中 無制限（対応時間 9:00〜22:00／返信目安 1営業日）</li>
-        <li>卒業後のチャット相談：修了後30日間</li>
-      </ul>
-    ),
-  },
-  {
     label: '役務の提供時期（引き渡し時期）',
     value:
       '本プログラムの受講期間は、お申し込み日から3か月間です。開始日・提供スケジュールはお申し込み時にご案内します。',
@@ -118,7 +96,7 @@ const INFO: { label: string; value: React.ReactNode }[] = [
     value: (
       <div className="space-y-3">
         <p>
-          クーリング・オフ期間（契約書面〔紙面〕の到達日から起算して8日）の経過後は、書面または電磁的方法によるお申し出により、将来に向かって中途解約が可能です。もっとも、本プログラムは教材・動画等のデジタルコンテンツの提供を含む役務であることの性質上、原則として受講料の返金はいたしません。ただし、(1) 当社の責めに帰すべき事由により受講期間中にサポートの提供が途絶えた場合、(2) 当社が提供すべき動画等のコンテンツが提供されなかった場合、(3) その他当社の債務不履行がある場合には、この限りではありません。なお、返金をしない額が、当該解約により当社に通常生ずべき平均的な損害の額を超えるときは、その超える部分を返金します。
+          クーリング・オフ期間（契約書面〔紙面〕の到達日から起算して8日）の経過後は、書面または電磁的方法によるお申し出により、将来に向かって中途解約が可能です。もっとも、本プログラムは教材・動画等のデジタルコンテンツの提供を含む役務であることの性質上、クーリング・オフ期間の経過後は、受講料の返金はいたしません。ただし、当社の責めに帰すべき事由により本プログラムの全部または一部を提供できなかった場合は、この限りではありません。
         </p>
         <ul className="space-y-2 list-disc pl-5">
           <li>
@@ -134,9 +112,6 @@ const INFO: { label: string; value: React.ReactNode }[] = [
             クレジットカード会社との分割払い契約の解約・精算は各社の規定に基づきます。当社からの返金は上記の考え方に準じて行います。
           </li>
         </ul>
-        <span className="block text-xs text-brand-ink/60">
-          ※上記の例外に該当し返金を行う場合の返金額は、解約時点の役務提供状況（教材閲覧・面談実施の有無等）に応じて個別に算定し、契約書面の定めに基づきご案内します。クーリング・オフ期間内の解約については、下記「クーリング・オフについて」によります。
-        </span>
       </div>
     ),
   },
@@ -192,7 +167,7 @@ export default function TokuteiShogyoPage() {
           </div>
 
           <p className="mt-6 text-right text-xs text-brand-ink/50">
-            制定日：2026年7月4日　／　改定日：2026年7月8日　／　株式会社たびびと
+            制定日：2026年7月4日　／　改定日：2026年12月8日　／　株式会社たびびと
           </p>
         </div>
       </section>
