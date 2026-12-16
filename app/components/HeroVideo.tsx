@@ -9,12 +9,19 @@ import HeroParallaxFallback from './HeroParallaxFallback';
  */
 const PORTRAIT = '(max-aspect-ratio: 2/3)';
 
+/** sp: スマホの縦向き用（PORTRAIT）/ pc: それ以外 */
+type Kind = 'sp' | 'pc';
+const currentKind = (): Kind => (window.matchMedia(PORTRAIT).matches ? 'sp' : 'pc');
+
+/** 動画のファイル（public/videos/） */
+const videoSrc = (kind: Kind) => `/videos/hero-${kind}.mp4`;
+
 /**
- * 自動再生できないときに、① の静止画（hero-*-poster.jpg）の上へ重ねて切り替える ② ③ の場面の静止画
- * （scripts/hero-video/build.sh の STILLS で動画から書き出したもの）。
+ * 自動再生できず、動画を画像としても動かせないブラウザで、① の静止画（hero-*-poster.jpg）の上へ重ねて切り替える
+ * ② ③ の場面の静止画（scripts/hero-video/build.sh の STILLS で動画から書き出したもの）。
  */
 const STILLS = [2, 3];
-const stillSrc = (kind: 'sp' | 'pc', scene: number) => `/videos/hero-${kind}-poster-${scene}.jpg`;
+const stillSrc = (kind: Kind, scene: number) => `/videos/hero-${kind}-poster-${scene}.jpg`;
 
 /**
  * ヒーローの高さを、最初に測った画面の高さ（px）に固定する（globals.css の --hero-svh / --hero-lvh）。
@@ -65,8 +72,10 @@ function lockHeroHeight(root: HTMLElement) {
  *   （public/videos/。PC 用 2560×1440 と、スマホ用に人物の周りを切り抜いた 1080×1620。30 fps。
  *   作り方は scripts/hero-video/README.md）。
  * - 開幕（<html> の .intro）に合わせて再生を始める。それまでは、動画の最初の場面（①）の静止画を見せる。
- * - 自動再生できないとき（iPhone・Mac の省電力モードなど。Safari でも LINE などのアプリ内ブラウザでも起きる）は、
- *   動画の読み込みをやめ、代わりに ①②③ の静止画を動画と同じ間合い（3 秒ごと、0.5 秒かけて重ねる）で切り替える。
+ * - 自動再生できないとき（iPhone・Mac の省電力モードや、動画の自動再生を許さないアプリ内ブラウザ）は、動画の読み込みをやめ、
+ *   同じ動画を画像（<img>）として読み込み、① の静止画の上に重ねて動かす（Safari と、iPhone の LINE などのアプリ内ブラウザ）。
+ *   動画を画像として動かせないブラウザ（Chrome・Firefox など）では、①②③ の静止画を動画と同じ間合い
+ *   （3 秒ごと、0.5 秒かけて重ねる）で切り替える。
  * - 画面から外れたら止めて描画もやめる。「視差効果を減らす」設定では再生しない（① の静止画のまま）。
  * - 一時停止／再生ボタンは置かない。
  * - 高さは最初に測った画面の高さに固定し、スクロール中に伸び縮みさせない（lockHeroHeight）。
@@ -77,8 +86,9 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
   const mediaRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const [ready, setReady] = useState(false);
-  // 自動再生できず、② ③ の静止画を読み込み終えたら true（静止画を切り替えて見せる）
-  const [slideshow, setSlideshow] = useState(false);
+  // 自動再生できないときの代わり（読み込み終えたら出す）。motion: 同じ動画を画像として動かす / stills: ①②③ の静止画を切り替える。
+  // kind: 画面の向きに合う方。ファイルはここで選ぶ（後から差し込む <picture> は、向きで選ぶ前に PC 用まで読み込んでしまうため）
+  const [fallback, setFallback] = useState<{ type: 'motion' | 'stills'; kind: Kind } | null>(null);
   // 再生しないと決まったら true（「視差効果を減らす」設定、または自動再生できない環境）
   const pausedRef = useRef(false);
   const startedRef = useRef(false);
@@ -104,34 +114,58 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
       pausedRef.current = true;
     }
 
-    // 自動再生できないときは、動画の読み込みをやめ、② ③ の静止画を ① の上で切り替えて見せる（globals.css の .hero-still）。
-    // 静止画は読み込んで展開し終えてから出す（切り替わりの途中でぱっと現れないように）。読み込めなければ ① のまま
+    // 自動再生できないときは、動画の読み込みをやめ、代わりのものを ① の静止画の上に重ねる。
+    // どちらも、画面の向きに合う方を読み込んで展開し終えてから出す（途中で止まったり、ぱっと現れたりしないように）。
+    // どちらも用意できなければ ① のまま。
+    // 1. 同じ動画を <img> で読み込んで動かす（globals.css の .hero-motion）。Safari と iPhone のアプリ内ブラウザ（LINE など。
+    //    どれも Safari と同じ WebKit）は、mp4 を画像として、GIF のように音なしで繰り返し動かせる。画像の扱いなので、
+    //    省電力モードやアプリの設定で動画の自動再生が止められていても動く。画面から外れて描かれない間はブラウザが止めておく
+    // 2. mp4 を画像として読めないブラウザ（Chrome・Firefox など）は、② ③ の静止画を切り替える（globals.css の .hero-still）
     let gaveUp = false;
-    const showStills = () => {
+    let motionFailed = false;
+    let latest = 0;
+    const showFallback = () => {
+      const kind = currentKind();
+      const request = ++latest;
+      // 用意している間に画面の向きが変わったら、古い向きの方は出さない
+      const show = (type: 'motion' | 'stills') => request === latest && setFallback({ type, kind });
+      const prepare = (src: string) => {
+        const image = new Image();
+        image.src = src;
+        return image.decode();
+      };
+      const showStills = () =>
+        Promise.all(STILLS.map((scene) => prepare(stillSrc(kind, scene)))).then(
+          () => show('stills'),
+          () => {},
+        );
+      if (motionFailed) {
+        showStills();
+        return;
+      }
+      prepare(videoSrc(kind)).then(
+        () => show('motion'),
+        () => {
+          motionFailed = true;
+          showStills();
+        },
+      );
+    };
+    const giveUp = () => {
       if (gaveUp) return;
       gaveUp = true;
       // src を空にすると <source> より優先されて何も読み込まなくなり、読みかけの動画の通信も止まる
       video.setAttribute('src', '');
-      const kind = window.matchMedia(PORTRAIT).matches ? 'sp' : 'pc';
-      Promise.all(
-        STILLS.map((scene) => {
-          const image = new Image();
-          image.src = stillSrc(kind, scene);
-          return image.decode();
-        }),
-      ).then(
-        () => setSlideshow(true),
-        () => {},
-      );
+      showFallback();
     };
 
     const tryPlay = () => {
       if (!startedRef.current || pausedRef.current || !inViewRef.current) return;
       video.play().catch((error: unknown) => {
-        // 自動再生を許されない（省電力モードなど）か、再生できる動画がない。何度も再生を試さず、静止画に切り替える
+        // 自動再生を許されない（省電力モードなど）か、再生できる動画がない。何度も再生を試さず、代わりのものに切り替える
         if (error instanceof DOMException && (error.name === 'NotAllowedError' || error.name === 'NotSupportedError')) {
           pausedRef.current = true;
-          showStills();
+          giveUp();
         }
       });
     };
@@ -168,8 +202,11 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
     // 画面の向きが変わったら、合う方の動画を読み直す
     const portrait = window.matchMedia(PORTRAIT);
     const onOrientation = () => {
-      // 再生しないと決まっていれば読み直さない（静止画は <picture> が向きに合わせて切り替える）
-      if (pausedRef.current) return;
+      if (pausedRef.current) {
+        // 再生しないと決まっていれば動画は読み直さない。自動再生できずに代わりのものを出しているときは、向きに合う方に替える
+        if (gaveUp) showFallback();
+        return;
+      }
       setReady(false);
       video.load();
       tryPlay();
@@ -198,14 +235,16 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="hero-poster" src="/videos/hero-pc-poster.jpg" alt="" fetchPriority="high" />
           </picture>
-          {/* 自動再生できないときに、① の上へ重ねて切り替える ② ③ の静止画 */}
-          {slideshow &&
+          {/* 自動再生できないときの代わり（① の上に重ねる）。Safari・iPhone のアプリ内ブラウザでは、同じ動画を画像として動かす */}
+          {fallback?.type === 'motion' && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="hero-motion" src={videoSrc(fallback.kind)} alt="" />
+          )}
+          {/* 動画を画像として動かせないブラウザでは、② ③ の静止画を切り替える */}
+          {fallback?.type === 'stills' &&
             STILLS.map((scene) => (
-              <picture key={scene}>
-                <source media={PORTRAIT} srcSet={stillSrc('sp', scene)} />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className={`hero-still hero-still-${scene}`} src={stillSrc('pc', scene)} alt="" />
-              </picture>
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={scene} className={`hero-still hero-still-${scene}`} src={stillSrc(fallback.kind, scene)} alt="" />
             ))}
           <video
             ref={videoRef}
@@ -216,8 +255,8 @@ export default function HeroVideo({ children }: { children: ReactNode }) {
             preload="auto"
             tabIndex={-1}
           >
-            <source src="/videos/hero-sp.mp4" type="video/mp4" media={PORTRAIT} />
-            <source src="/videos/hero-pc.mp4" type="video/mp4" />
+            <source src={videoSrc('sp')} type="video/mp4" media={PORTRAIT} />
+            <source src={videoSrc('pc')} type="video/mp4" />
           </video>
         </div>
         {/* ロゴ・メニュー・見出しを読みやすくする白いもや */}

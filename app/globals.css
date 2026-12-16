@@ -439,6 +439,7 @@ html.js [data-reveal].is-inview.is-done {
   background-color: #d6e8f4;
 }
 .hero-poster,
+.hero-motion,
 .hero-still,
 .hero-video {
   position: absolute;
@@ -455,7 +456,14 @@ html.js [data-reveal].is-inview.is-done {
 .hero-video.is-ready {
   opacity: 1;
 }
-/* 自動再生できないとき（省電力モードなど。HeroVideo が出す）: ① の静止画（.hero-poster）の上に ② ③ の静止画を重ね、
+/* 自動再生できないとき（省電力モードなど。HeroVideo が出す）、Safari と iPhone のアプリ内ブラウザ:
+   同じ動画を画像として読み込んだもの。① の静止画（.hero-poster）の上に、動画と同じようにふわっと重ねる。
+   画面から外れて描かれない間（.hero-media[data-offscreen]）は、ブラウザが動きを止めておく */
+.hero-motion {
+  animation: fade-in 0.8s ease backwards;
+}
+/* 自動再生できず、動画を画像としても動かせないとき（Chrome・Firefox など。HeroVideo が出す）:
+   ① の静止画（.hero-poster）の上に ② ③ の静止画を重ね、
    動画と同じ 9 秒の繰り返しで切り替える（① 0〜3 秒・② 3〜6 秒・③ 6〜9 秒。次の場面へは 0.5 秒かけて重ねる） */
 .hero-still {
   opacity: 0;
@@ -702,7 +710,10 @@ html.js [data-reveal].is-inview.is-done {
     animation: none;
     transform: none;
   }
-  /* 自動再生できないときの静止画も切り替えない（① のまま） */
+  /* 自動再生できないときの代わりも動かさない（① のまま） */
+  .hero-motion {
+    visibility: hidden;
+  }
   .hero-still {
     animation: none;
   }
